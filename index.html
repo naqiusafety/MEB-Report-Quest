@@ -1,0 +1,2435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Report Quest</title>
+  <meta name="description" content="Site safety reporting as an RPG">
+  <meta name="theme-color" content="#020617">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Report Quest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBmMTcyYSIvPgogIDxwYXRoIGQ9Ik0yNTYgNDRsMTg0IDc4djE0OGMwIDEwNS03OSAxNjYtMTg0IDE5MkMxNTEgNDM2IDcyIDM3NSA3MiAyNzBWMTIyeiIgZmlsbD0iIzE4MjQzYyIgc3Ryb2tlPSIjZmZiMjAwIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTI3NiAxMzJsLTk2IDEzOGg3OGwtMjIgMTEwIDk2LTEzOGgtNzh6IiBmaWxsPSIjZmZiMjAwIiBzdHJva2U9IiNmZmY2YmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4=">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBmMTcyYSIvPgogIDxwYXRoIGQ9Ik0yNTYgNDRsMTg0IDc4djE0OGMwIDEwNS03OSAxNjYtMTg0IDE5MkMxNTEgNDM2IDcyIDM3NSA3MiAyNzBWMTIyeiIgZmlsbD0iIzE4MjQzYyIgc3Ryb2tlPSIjZmZiMjAwIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTI3NiAxMzJsLTk2IDEzOGg3OGwtMjIgMTEwIDk2LTEzOGgtNzh6IiBmaWxsPSIjZmZiMjAwIiBzdHJva2U9IiNmZmY2YmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4=">
+  <script>
+    (function() {
+      const iconUrl = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBmMTcyYSIvPgogIDxwYXRoIGQ9Ik0yNTYgNDRsMTg0IDc4djE0OGMwIDEwNS03OSAxNjYtMTg0IDE5MkMxNTEgNDM2IDcyIDM3NSA3MiAyNzBWMTIyeiIgZmlsbD0iIzE4MjQzYyIgc3Ryb2tlPSIjZmZiMjAwIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTI3NiAxMzJsLTk2IDEzOGg3OGwtMjIgMTEwIDk2LTEzOGgtNzh6IiBmaWxsPSIjZmZiMjAwIiBzdHJva2U9IiNmZmY2YmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4=";
+      const manifest = {
+        name: "Report Quest - Site Safety RPG",
+        short_name: "Report Quest",
+        description: "Site safety reporting as an RPG",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        orientation: "portrait",
+        background_color: "#020617",
+        theme_color: "#020617",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Condensed:wght@800&display=swap">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+    html, body, #root { height: 100%; margin: 0; padding: 0; background: #020617; color: #f8fafc; font-family: 'Barlow', system-ui, sans-serif; font-size: 16px; }
+    .display { font-family: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif; }
+    .field { display: block; width: 100%; border-radius: .75rem; border: 2px solid #475569; background: #0f172a; color: #f8fafc; padding: .75rem; font-size: 16px; font-weight: 600; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .xpbar { background: linear-gradient(90deg, #38a8ff, #22d38a, #ffb200); box-shadow: 0 0 14px #22d38a; transition: width .8s cubic-bezier(.2,.8,.2,1); animation: pulse-glow 2s ease-in-out infinite; }
+    @keyframes pulse-glow { 50% { filter: brightness(1.3); } }
+    .pop { animation: pop .4s cubic-bezier(.2,1.6,.4,1); }
+    @keyframes pop { 0% { transform: scale(.7); opacity: 0; } }
+    .bob { animation: bob 3s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-5px); } }
+    .beacon { animation: pulse-glow 1.2s ease-in-out infinite; }
+    .frame { filter: drop-shadow(0 0 6px #ffd21fcc); }
+    .glow { box-shadow: 0 0 18px #ffb20080; }
+    .confetti { position: absolute; width: 9px; height: 13px; border-radius: 2px; animation: fly 1s ease-out forwards; }
+    @keyframes fly { to { transform: translate(var(--x), var(--y)) rotate(400deg); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::after, ::before { animation: none !important; transition: none !important; }
+      .confetti { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // =========================================================================
+    // CONFIGURATION (PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL BELOW)
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZVaskux-I5E-WqihCQOvKTYl9UccIs6Gsp2I82-QuJTwVF539-TJvzUp259YOCi5WzQ/exec"; // <-- PASTE YOUR APPS SCRIPT WEB APP URL INSIDE QUOTES
+    const STORAGE_KEY = "sitequest.synced.v1";
+    const DEFAULT_ADMIN_PIN = "2908";
+    const COMPANY_LOGO_URL = "data:image/png;base64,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JtXV1Vb6aFZWlpVqGduWpml4vV5rzOn0WwYY4ikASUqruLyo2HKasxuXek5oUFzUBFRJZm+4miojSKri93K0TH1PNYepOaNAktFMI2HqmixJBE2NI2HbTTR8ImOaOoap8XPPIH6XOwYViUA98JOkyIuSl5eLqtqOGfAJxr1/2gOsX7+B1atXs2XLlrjPxg0bKN65kz8+/bR1X9u2bVm8eDGrV6/myy+/ZMyYMXE7qnhut27dWLt2LR988IF12LqI0RMq/TXXXMOCBQvYvXs3+/btY+/evezbt4/Fixdz6623xl0L0KFTJ77++muWLl1G+2jaEURqCa5evZq1a9fy5ptv4nK54gouiCDbm2++mS1btnDLLbdY955x5pmsW7uONWvWNBj/pk2b2L59OwsWLLBS6jp27Mhnny1h9erVbNq0Ke76zZs3s3XrVjZs2MBJJ51ktfHoo4+ybt061q9fb127detW1q1bx8cff8zUqVPxeDxxubdnnnkm69ev5/333wewwp9mzJjBunWR/j722GMNYiHFz5kvvcSGDRsYPXp03ByITeakk07itddeY9u2bZSUlFhzv379ep599lmKioqSpg8mkranTZvG1VdfHQfIV111FRs3bmTlypWsWbOWq666ytpUE22Yc+bMYe3ataxbt5aXX34Fu91unRHer19f/vTM09bh6cmEADX67HPPPY/1G9bzzerVbN261fps2rSJzz//nOee+zPt27fHNE1rbm+99Ta2bNnCQw89HOVpKa5/AI899hhbtmzhpptutL574YUXov1eF7e+q1at4p133uGWW24hLy8vYW51Q9MbML7zQB7e8SmGqSes0BzvpNDop2YzNXskQVOn4ZFCJjZJYW+4ChMdUBJKbZFYvzB5kp2Hc8bQRnFTZ4ZSVmqWmgF8IkxHN0O4kPlV1ilcmNGLaiME9SRNcYeuG7Rp06ZZDpDGKDc3l7Zt86mtrW1QK03XdXRdJxQMHJknRaFL167kRCtTz5gxgzFjxjTY2Ww2G+3btycUc0qceLbT6WTmzJlMmTIFgGXLlrF9+3YURWHAwIGMGDGCESNG0L9/f26//faYZ9rp0qULmhbGFg0HEjtwx44dAZg0aRKXX345f/vb3ywp9chYc8jMzIwzJWS43RQWFgCwa9euBucd2+12/H5/HJh26tiB7Oxs9u7dG/d8ARjhcDju723atKGgoICysjK8Xq81DxkZGYwdO5axY8cyevRoLrzwwhipMZO2bds2SLBv27YthYWRCs2//OWveOut2axe/U1cDUVZlilo1478/Hzcbnec5GcYBldddRUvvvgiHo+H4uJiPvlkAX5/HR07debMM87gl7/8JWPHjuWnP/0p3377bcoDjEzTpG27dkw47zz+/a9/UVZWZhXTzc7Opk2bNpbGcOGFF/L3v//d4mEBCIZhcNbYsVYR1Mg4863rdF3nP/95l4kTJzJx4kRef/31BmvbQNp3OmnXti3V1dXs3r0bSZJwOBw4nU6GDh3K0KFDOemkE5kwYYIlYbszMsjMzKRtm7w4O2IsT+Tm5pKVlUVW1hEeat++Pe3bt6eioiLuULCCggL69OnD5MmTuemmm7nkkospLi5OWdw1IgG26UpHNQPJNJNCjDiMXJFk7ss+hUzZFQ0gbmh/U5Ao071gGgmfJ0VtgnYTfps9ih5qXtQBkRz8DNPEJdlovAh+vHptRlXeQbZ8XmrzEy5w94pKpokB1TAMMtwusrIyaQnSQpFDY1555VW6d+9Ot27drJSzXr160alzZ26//Q5rUQ3DIBQMEQ5rVFVVMWrUKG677bYGu5uwadSv5GGaJo8//jhTpkyhpKSE0047nVNPPZWf/exnTJkyhaFDhnDvvfcC8Itf/IJLL700LvND13WrvFGsfcg0zejBUTqPPvooBQWFhMPhuM1CqPmxL45QW7799tu4sXfv3p2ePXvSpUsXxowZw/79+63rxUE7o0aNiru+R48edOvWjV69erFy5UpLavD7/ZimyY033hg3x0VFRfzP//wPPp+PCRMmcPXV11iqqa4bCedPtH348GEcDjvPPPNMQtuuGKtlPogCzSmnnMLLL7+Mx+Pht1On0rNnTy6//DKuu+56zjn7bMaMOY3S0v3079+fRx55JKVTRKQrnj9xIhluN58sWGgVM6g/t3V1dZxxxhn07NmzQaEF0zQ5//zzgci5vrH2RPHz008XUFdXx+WXX55WOJcY/38/+YTBgwczaNAg+vTpQ9euXTlv4kQOHjzIiSeeyLXXXmu1IeY2lKL6jOC92PbF355++mlrfbt160aPHj244YYb2LVrF0OHDuHtt9+mbdu2KYUY2TBNnKqdnxWNxNR8SJKSELBkACPInZnD6WtvZ+UHJ6OgacY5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";
+
+    const HERO_CLASSES = {
+      captain: {
+        name: "Captain Helmet",
+        title: "The Frontline Protector",
+        blurb: "Specializes in PPE and safe work practices. First through the gate, chin strap fastened.",
+        color: "#ffb200"
+      },
+      bot: {
+        name: "Machine Bot",
+        title: "The Safety Robot",
+        blurb: "Scans plant and equipment to recognize any machine error: warning lights, faults, damaged parts, missing guards.",
+        color: "#38a8ff"
+      },
+      ranger: {
+        name: "Ranger Height",
+        title: "The Sky Guardian",
+        blurb: "Master of elevated work, edge protection and lifting safety. Always clipped on.",
+        color: "#22d38a"
+      },
+      marshal: {
+        name: "Marshal Shield",
+        title: "The Zone Defender",
+        blurb: "Keeper of housekeeping, barricades and traffic safety. Holds the line.",
+        color: "#ff4d5e"
+      }
+    };
+
+    const CATEGORIES = {
+      good: { label: "Good Observation", short: "Good", xp: 10, eg: "Safe behaviour or clean area", color: "#22d38a", allowFix: false },
+      minor: { label: "UA / UC", short: "UA/UC", xp: 30, eg: "Unsafe Act or Unsafe Condition", color: "#38a8ff", allowFix: true },
+      moderate: { label: "Personnel Safety", short: "Personnel", xp: 60, eg: "High-risk human or life-saving issue", color: "#ffb200", allowFix: false }
+    };
+
+    const FIX_BONUS = 20;
+
+    const RANKS = [
+      { name: "Rookie", level: 1 },
+      { name: "Safety Scout", level: 3 },
+      { name: "Hazard Hunter", level: 6 },
+      { name: "Site Legend", level: 10 }
+    ];
+
+    // --- HELPERS ---
+    const isFixAllowed = (tier) => tier === "minor";
+    const calcXP = (tier, fixed) => {
+      if (!tier || !CATEGORIES[tier]) return 0;
+      return CATEGORIES[tier].xp + (fixed && isFixAllowed(tier) ? FIX_BONUS : 0);
+    };
+    const getLevel = (xp) => Math.floor(xp / 100) + 1;
+    const getRank = (xp) => [...RANKS].reverse().find((r) => getLevel(xp) >= r.level) || RANKS[0];
+    const getNextRank = (xp) => RANKS.find((r) => r.level > getLevel(xp));
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const toUpperClean = (val) => val.toUpperCase();
+
+    const monthKey = (ts) => {
+      const d = new Date(ts);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    };
+
+    const formatMonth = (key) =>
+      new Date(+key.slice(0, 4), +key.slice(5) - 1, 1).toLocaleString("en", { month: "short", year: "numeric" });
+
+    const timeAgo = (ts) => {
+      const mins = Math.max(0, Math.round((Date.now() - ts) / 60000));
+      if (mins < 1) return "just now";
+      if (mins < 60) return `${mins}m ago`;
+      if (mins < 1440) return `${Math.round(mins / 60)}h ago`;
+      return `${Math.round(mins / 1440)}d ago`;
+    };
+
+    const periodXP = (player, prefix) =>
+      Object.entries(player.months || {}).reduce((sum, [k, v]) => (k.startsWith(prefix) ? sum + v : sum), 0);
+
+    function computeChampions(state, nowTs) {
+      const keys = new Set(state.players.flatMap((p) => Object.keys(p.months || {})));
+      const pendingMonths = state.reports.filter((r) => r.status === "pending").map((r) => monthKey(r.createdAt));
+      const evaluate = (k) => {
+        const maxXP = Math.max(0, ...state.players.map((p) => periodXP(p, k)));
+        return {
+          key: k,
+          xp: maxXP,
+          waiting: pendingMonths.filter((m) => m.startsWith(k)).length,
+          ids: maxXP ? state.players.filter((p) => periodXP(p, k) === maxXP).map((p) => p.id) : []
+        };
+      };
+      const curMonth = monthKey(nowTs);
+      return {
+        months: [...keys].filter((k) => k < curMonth).sort().reverse().map(evaluate),
+        years: [...new Set([...keys].map((k) => k.slice(0, 4)))].filter((y) => y < curMonth.slice(0, 4)).sort().reverse().map(evaluate)
+      };
+    }
+
+    function playerBadges(champs, playerId) {
+      const filter = (list) => list.filter((item) => !item.waiting && item.ids.includes(playerId)).map((item) => item.key);
+      return { months: filter(champs.months), years: filter(champs.years) };
+    }
+
+    // Tighter compression so photos transfer fast & stay well under Google Sheet cell limits
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 480 / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL("image/jpeg", 0.55));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("unreadable"));
+        };
+        img.src = url;
+      });
+    }
+
+    function createEmptyState() {
+      return {
+        workerId: null,
+        adminPin: DEFAULT_ADMIN_PIN,
+        zones: [],
+        players: [],
+        reports: []
+      };
+    }
+
+    function loadInitialState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (raw && Array.isArray(raw.players) && Array.isArray(raw.reports)) {
+          return {
+            workerId: raw.workerId || null,
+            adminPin: raw.adminPin || DEFAULT_ADMIN_PIN,
+            zones: Array.isArray(raw.zones) ? raw.zones : [],
+            players: raw.players,
+            reports: raw.reports
+          };
+        }
+      } catch (e) {}
+      return createEmptyState();
+    }
+
+    // --- GOOGLE SHEETS SYNC API ---
+    async function apiFetchState() {
+      if (!GOOGLE_SCRIPT_URL) return null;
+      const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getState&t=${Date.now()}`);
+      const json = await res.json();
+      return json && json.ok ? json : null;
+    }
+
+    async function apiPostAction(payload) {
+      if (!GOOGLE_SCRIPT_URL) return null;
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      return json && json.ok ? json : null;
+    }
+
+    // --- SVG ICONS ---
+    const Icon = ({ name, size = 20, className = "", color = "currentColor" }) => {
+      const icons = {
+        shield: <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />,
+        report: <><rect width="8" height="4" x="8" y="2" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M9 14h6" /><path d="M12 17v-6" /></>,
+        trophy: <><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /><path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></>,
+        verify: <><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /><path d="m9 12 2 2 4-4" /></>,
+        lock: <><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>,
+        unlock: <><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 9.9-1" /></>,
+        camera: <><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></>,
+        upload: <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></>,
+        zap: <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />,
+        check: <path d="M20 6 9 17l-5-5" />,
+        x: <><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>,
+        clock: <><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></>,
+        pin: <><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></>,
+        users: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></>,
+        crown: <><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /><path d="M5 21h14" /></>,
+        award: <><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></>,
+        medal: <><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /><path d="M11 12 5.12 2.2" /><path d="m13 12 5.88-9.8" /><path d="M8 7h8" /><circle cx="12" cy="17" r="5" /></>,
+        wrench: <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />,
+        download: <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></>,
+        chart: <><line x1="18" x2="18" y1="20" y2="10" /><line x1="12" x2="12" y1="20" y2="4" /><line x1="6" x2="6" y1="20" y2="14" /></>,
+        logout: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></>,
+        edit: <><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /><path d="m15 5 4 4" /></>,
+        plus: <><path d="M5 12h14" /><path d="M12 5v14" /></>,
+        refresh: <><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" /></>
+      };
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+          {icons[name]}
+        </svg>
+      );
+    };
+
+    // --- AVATAR & PHOTO COMPONENTS ---
+    function HeroAvatar({ cls, size = 56, framed = false }) {
+      const G = "#0b1220";
+      const c = HERO_CLASSES[cls]?.color || "#ffb200";
+      return (
+        <span className={`relative inline-block shrink-0 ${framed ? "frame" : ""}`} style={{ width: size, height: size }}>
+          <span className="block h-full w-full" style={framed ? { transform: "scale(.76)" } : undefined}>
+            {cls === "bot" ? (
+              <svg viewBox="0 0 100 100" className="h-full w-full">
+                <path d="M50 2l42 18v34c0 24-18 38-42 44C26 92 8 78 8 54V20z" fill="#18243c" stroke={c} strokeWidth="5" strokeLinejoin="round" />
+                <path d="M25 88V77q0-8 9-8h32q9 0 9 8v11c-7 5-15 8-25 10-10-2-18-5-25-10z" fill="#aab8d0" stroke={G} strokeWidth="2" />
+                <path d="M32 70v22M68 70v22" stroke="#ffb200" strokeWidth="6" />
+                <circle cx="50" cy="82" r="7" fill="none" stroke={G} strokeWidth="4" strokeDasharray="3.2 2.3" />
+                <circle cx="50" cy="82" r="4.5" fill={c} stroke={G} strokeWidth="1.5" />
+                <rect x="44" y="64" width="12" height="7" fill="#6f7f9c" />
+                <rect x="19" y="46" width="8" height="13" rx="3" fill={c} />
+                <rect x="73" y="46" width="8" height="13" rx="3" fill={c} />
+                <rect x="26" y="36" width="48" height="30" rx="10" fill="#dbe4f3" stroke={G} strokeWidth="2" />
+                <rect x="31" y="43" width="38" height="14" rx="7" fill={G} />
+                <circle cx="41" cy="50" r="4" fill="#5ff0ff" />
+                <circle cx="59" cy="50" r="4" fill="#5ff0ff" />
+                <path d="M43 61.5h14" stroke={G} strokeWidth="2.4" strokeDasharray="3 2" />
+                <path d="M30 37c0-12 9-19 20-19s20 7 20 19z" fill="#ffb200" stroke={G} strokeWidth="2" />
+                <rect x="26" y="34" width="48" height="6" rx="3" fill="#ffb200" stroke={G} strokeWidth="2" />
+                <path d="M50 18v-5" stroke={G} strokeWidth="3" />
+                <circle cx="50" cy="11" r="5" fill="#ff4d5e" stroke={G} strokeWidth="1.5" className="beacon" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 100 100" className="h-full w-full">
+                <path d="M50 2l42 18v34c0 24-18 38-42 44C26 92 8 78 8 54V20z" fill="#18243c" stroke={c} strokeWidth="5" strokeLinejoin="round" />
+                <path d="M22 87c2-14 13-20 28-20s26 6 28 20c-8 5-17 8-28 11-11-3-20-6-28-11z" fill={c} />
+                <path d="M33 70l9 25M67 70l-9 25" stroke="#e8f0ff" strokeWidth="5" />
+                {cls === "ranger" && <path d="M35 70l30 24M65 70L35 94" stroke={G} strokeWidth="3.5" />}
+                <circle cx="50" cy="55" r="17" fill="#e9b48a" />
+                <circle cx="43" cy="55" r="2.4" fill={G} />
+                <circle cx="57" cy="55" r="2.4" fill={G} />
+                <path d="M43 63q7 5 14 0" stroke={G} strokeWidth="2.4" fill="none" strokeLinecap="round" />
+                {cls === "captain" && <path d="M34 55c2 18 30 18 32 0" stroke={G} strokeWidth="2" fill="none" />}
+                {cls === "marshal" && <path d="M32 52h36" stroke="#9fd8ff" strokeWidth="7" opacity=".55" />}
+                <path d="M28 46c0-18 9-29 22-29s22 11 22 29z" fill={c} stroke={G} strokeWidth="2" />
+                <rect x="23" y="43" width="54" height="7" rx="3.5" fill={c} stroke={G} strokeWidth="2" />
+                {cls === "captain" && <path d="M47 21h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#fff" stroke={G} strokeWidth="1.5" />}
+                {cls === "ranger" && <path d="M38 39l9-15 5 8 3-5 8 12z" fill="#fff" stroke={G} strokeWidth="1.5" strokeLinejoin="round" />}
+                {cls === "marshal" && <path d="M50 20l11 4v7c0 7-5 11-11 13-6-2-11-6-11-13v-7z" fill="#fff" stroke={G} strokeWidth="1.5" />}
+              </svg>
+            )}
+          </span>
+          {framed && (
+            <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="#ffd21f" strokeWidth="5" />
+              <circle cx="50" cy="50" r="46" fill="none" stroke="#fff6bf" strokeWidth="5" strokeDasharray="3 15" />
+              <path d="M33 14l-3-13 11 7 9-8 9 8 11-7-3 13z" fill="#ffd21f" stroke={G} strokeWidth="2" strokeLinejoin="round" />
+            </svg>
+          )}
+        </span>
+      );
+    }
+
+    
+    const VISITOR_CLASS = {
+      name: "The Vision",
+      title: "Site Observer & Visitor",
+      blurb: "Observer-only role with view access to the leaderboard and site zone statistics. Does not submit quests or earn XP.",
+      color: "#c084fc"
+    };
+
+    function VisitorAvatar({ size = 56 }) {
+      const G = "#0b1220";
+      const c = VISITOR_CLASS.color;
+      return (
+        <span className="relative inline-block shrink-0" style={{ width: size, height: size }}>
+          <svg viewBox="0 0 100 100" className="h-full w-full">
+            <path d="M50 2l42 18v34c0 24-18 38-42 44C26 92 8 78 8 54V20z" fill="#18243c" stroke={c} strokeWidth="5" strokeLinejoin="round" />
+            {/* Plumage / collar */}
+            <path d="M22 86c3-13 13-19 28-19s25 6 28 19c-8 5-17 8-28 11-11-3-20-6-28-11z" fill="#312e81" stroke={G} strokeWidth="2" />
+            <path d="M36 72l14 14 14-14" fill="none" stroke={c} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+            {/* Eagle head */}
+            <path d="M29 44c0-15 10-25 22-25 9 0 16 4 20 11l11 7-9 4c1 6-1 12-6 16-5 4-12 6-20 6-12 0-22-7-22-19z" fill="#f8fafc" stroke={G} strokeWidth="2.4" strokeLinejoin="round" />
+            {/* Sharp eagle beak */}
+            <path d="M71 34l13 7-10 4c-1 4-4 7-8 8l-2-8z" fill="#fbbf24" stroke={G} strokeWidth="2.2" strokeLinejoin="round" />
+            {/* Fierce vision eye */}
+            <circle cx="58" cy="39" r="3.2" fill={G} />
+            <circle cx="59" cy="38" r="1.2" fill="#38bdf8" />
+            {/* Brow ridge */}
+            <path d="M51 35l12 2" stroke={G} strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+        </span>
+      );
+    }
+
+    function downloadPhoto(photo, filename = "safety-observation.jpg") {
+      const src = typeof photo === "string" ? photo : photo?.data;
+      if (!src) return;
+      const a = document.createElement("a");
+      a.href = src;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function ReportPhoto({ photo, alt = "Site photo", className = "" }) {
+      const src = typeof photo === "string" ? photo : photo?.data;
+      if (src) return <img src={src} alt={alt} className={`object-cover ${className}`} />;
+      return (
+        <div className={`flex items-center justify-center bg-slate-800 text-xs font-bold text-slate-400 ${className}`}>
+          No photo
+        </div>
+      );
+    }
+
+    const SectionTitle = ({ children, right }) => (
+      <div className="mb-2 mt-5 flex items-center justify-between gap-2">
+        <h2 className="display text-lg font-extrabold uppercase tracking-wider text-slate-100">{children}</h2>
+        {right}
+      </div>
+    );
+
+    const CompanyBanner = () => (
+      <div className="flex items-center justify-center border-b border-slate-800 bg-white px-4 py-1.5 shrink-0">
+        <img src={COMPANY_LOGO_URL} alt="Muhibbah Engineering (M) Bhd" className="h-7 w-auto object-contain" />
+      </div>
+    );
+
+    const TierBadge = ({ tier }) => (
+      <span className="rounded-md px-1.5 py-0.5 text-[11px] font-extrabold uppercase text-slate-950" style={{ background: CATEGORIES[tier].color }}>
+        {CATEGORIES[tier].short}
+      </span>
+    );
+
+    function StatusPill({ status }) {
+      const cfg = {
+        pending: ["border-amber-400 text-amber-300", "clock", "Pending HSE Review"],
+        verified: ["border-emerald-400 text-emerald-300", "check", "Verified"],
+        rejected: ["border-rose-500 text-rose-300", "x", "Rejected"]
+      }[status];
+      return (
+        <span className={`inline-flex items-center gap-1 rounded-full border-2 px-2 py-0.5 text-[11px] font-bold ${cfg[0]}`}>
+          <Icon name={cfg[1]} size={12} />
+          {cfg[2]}
+        </span>
+      );
+    }
+
+    function ConfettiBurst() {
+      const colors = ["#ffb200", "#22d38a", "#38a8ff", "#ff4d5e"];
+      return (
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2">
+          {Array.from({ length: 24 }, (_, i) => {
+            const angle = (i / 24) * Math.PI * 2;
+            const dist = 90 + (i % 3) * 35;
+            return (
+              <span
+                key={i}
+                className="confetti"
+                style={{
+                  background: colors[i % 4],
+                  "--x": `${Math.cos(angle) * dist}px`,
+                  "--y": `${Math.sin(angle) * dist}px`
+                }}
+              />
+            );
+          })}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 1. PORTAL GATEWAY (Worker Onboarding vs HSE Admin Login)
+    // =========================================================================
+    function PortalGateway({ state, syncing, onSyncNow, onWorkerLogin, onAdminLogin, onVisitorEnter, onBackToWorker, hasSavedWorker }) {
+      const [tab, setTab] = useState("worker");
+      const [name, setName] = useState("");
+      const [team, setTeam] = useState("");
+      const [cls, setCls] = useState("captain");
+      const [pin, setPin] = useState("");
+      const [pinError, setPinError] = useState("");
+      const [busy, setBusy] = useState(false);
+
+      const handleWorkerSubmit = async (e) => {
+        e.preventDefault();
+        const cleanName = name.trim();
+        const cleanTeam = toUpperClean(team.trim());
+        if (!cleanName || !cleanTeam || busy) return;
+
+        setBusy(true);
+        const existing = state.players.find(
+          (p) => p.name.trim().toLowerCase() === cleanName.toLowerCase() && p.team.trim().toUpperCase() === cleanTeam
+        );
+        if (existing) {
+          await onWorkerLogin(existing.id, null);
+        } else {
+          await onWorkerLogin(null, { name: cleanName, team: cleanTeam, cls });
+        }
+        setBusy(false);
+      };
+
+      const handleAdminSubmit = (e) => {
+        e.preventDefault();
+        if (pin === (state.adminPin || DEFAULT_ADMIN_PIN)) {
+          setPinError("");
+          onAdminLogin();
+        } else {
+          setPinError("Incorrect HSE Admin PIN.");
+        }
+      };
+
+      return (
+        <div className="mx-auto flex h-full max-w-md flex-col overflow-hidden bg-slate-950 sm:border-x-2 sm:border-slate-800">
+          <CompanyBanner />
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-4">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="display text-4xl font-extrabold uppercase leading-none text-amber-400">Report Quest</div>
+              <p className="mt-1 text-sm font-semibold text-slate-300">Spot hazards. Earn XP. Get everyone home safe.</p>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {GOOGLE_SCRIPT_URL && (
+                <button
+                  type="button"
+                  onClick={onSyncNow}
+                  title="Sync from Google Sheet"
+                  className="rounded-xl border-2 border-slate-700 bg-slate-900 p-2 text-slate-300"
+                >
+                  <Icon name="refresh" size={16} className={syncing ? "animate-spin text-sky-400" : ""} />
+                </button>
+              )}
+              {hasSavedWorker && (
+                <button
+                  type="button"
+                  onClick={onBackToWorker}
+                  className="rounded-xl border-2 border-slate-600 px-3 py-1.5 text-xs font-bold text-slate-300"
+                >
+                  Cancel
+                </button>
+              )}
+            </div>
+          </div>
+
+          {!GOOGLE_SCRIPT_URL && (
+            <div className="mt-3 rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-[11px] font-semibold text-amber-200">
+              Offline / Local Mode: Paste your Google Apps Script Web App URL into <code>GOOGLE_SCRIPT_URL</code> in this HTML file to enable live multi-phone sync.
+            </div>
+          )}
+
+          {/* Role Selector Tabs */}
+          <div className="mt-4 grid grid-cols-3 gap-1.5 rounded-2xl border-2 border-slate-700 bg-slate-900 p-1.5">
+            <button
+              type="button"
+              onClick={() => setTab("worker")}
+              className={`display flex items-center justify-center gap-1 rounded-xl py-2.5 text-base font-extrabold uppercase transition ${
+                tab === "worker" ? "bg-amber-400 text-slate-950" : "text-slate-300"
+              }`}
+            >
+              <Icon name="shield" size={16} />
+              Worker
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("visitor")}
+              className={`display flex items-center justify-center gap-1 rounded-xl py-2.5 text-base font-extrabold uppercase transition ${
+                tab === "visitor" ? "bg-purple-400 text-slate-950" : "text-slate-300"
+              }`}
+            >
+              <Icon name="users" size={16} />
+              Visitor
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("admin")}
+              className={`display flex items-center justify-center gap-1 rounded-xl py-2.5 text-base font-extrabold uppercase transition ${
+                tab === "admin" ? "bg-sky-400 text-slate-950" : "text-slate-300"
+              }`}
+            >
+              <Icon name="lock" size={16} />
+              Admin
+            </button>
+          </div>
+
+          {tab === "worker" ? (
+            <form onSubmit={handleWorkerSubmit} className="mt-2">
+              <SectionTitle>Worker Registration / Sign In</SectionTitle>
+              <p className="mb-3 text-xs text-slate-400">
+                Enter your full name and company name (auto-capitalized). Returning workers with the same name & company automatically resume their XP.
+              </p>
+
+              <div className="space-y-3">
+                <div>
+                  <label className="mb-1 block text-xs font-bold uppercase text-slate-300">Full Name</label>
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    maxLength={40}
+                    placeholder="Enter your name"
+                    className="field"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold uppercase text-slate-300">Company / Subcontractor Name</label>
+                  <input
+                    value={team}
+                    onChange={(e) => setTeam(toUpperClean(e.target.value))}
+                    maxLength={50}
+                    placeholder="TYPE COMPANY NAME"
+                    className="field uppercase"
+                    required
+                  />
+                </div>
+              </div>
+
+              <SectionTitle>Choose Your Safety Hero Class</SectionTitle>
+              <div className="space-y-2">
+                {Object.entries(HERO_CLASSES).map(([key, info]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setCls(key)}
+                    className="flex w-full items-center gap-3 rounded-2xl border-2 border-slate-700 bg-slate-900 p-3 text-left transition active:scale-[.98]"
+                    style={cls === key ? { borderColor: info.color, boxShadow: `0 0 18px ${info.color}55` } : undefined}
+                  >
+                    <HeroAvatar cls={key} size={64} />
+                    <span className="min-w-0">
+                      <span className="display block text-xl font-extrabold uppercase leading-tight" style={{ color: info.color }}>
+                        {info.name}
+                      </span>
+                      <span className="block text-xs font-bold text-slate-100">{info.title}</span>
+                      <span className="mt-0.5 block text-xs text-slate-400">{info.blurb}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="submit"
+                disabled={!name.trim() || !team.trim() || busy}
+                className="display mt-5 flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-amber-700 bg-amber-400 px-4 py-3.5 text-xl font-extrabold uppercase tracking-wide text-slate-950 transition active:translate-y-0.5 disabled:opacity-40"
+              >
+                {busy ? "Connecting..." : "Enter Site Quest"}
+              </button>
+            </form>
+          ) : tab === "admin" ? (
+            <form onSubmit={handleAdminSubmit} className="mt-4">
+              <div className="rounded-2xl border-2 border-sky-500/40 bg-slate-900 p-4">
+                <div className="flex items-center gap-2 text-sky-300">
+                  <Icon name="lock" size={20} />
+                  <h2 className="display text-xl font-extrabold uppercase">HSE Officer Verification Access</h2>
+                </div>
+                <p className="mt-1 text-xs text-slate-300">
+                  Restricted to Safety & Health Officers and Site Supervisors to manage site locations, verify hazard photos, edit worker details, and export logs.
+                </p>
+
+                <div className="mt-4">
+                  <label className="mb-1 block text-xs font-bold uppercase text-slate-300">Enter HSE Admin PIN</label>
+                  <input
+                    type="password"
+                    inputMode="numeric"
+                    value={pin}
+                    onChange={(e) => setPin(e.target.value)}
+                    placeholder="••••"
+                    maxLength={8}
+                    className="field text-center text-2xl tracking-widest"
+                    autoFocus
+                  />
+                </div>
+
+                {pinError && <p className="mt-2 text-xs font-bold text-rose-400">{pinError}</p>}
+
+                <button
+                  type="submit"
+                  className="display mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-sky-700 bg-sky-400 px-4 py-3.5 text-xl font-extrabold uppercase tracking-wide text-slate-950 transition active:translate-y-0.5"
+                >
+                  <Icon name="unlock" size={20} />
+                  Unlock HSE Dashboard
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="mt-4">
+              <div className="rounded-2xl border-2 border-purple-400/50 bg-slate-900 p-4">
+                <div className="flex items-center gap-3">
+                  <VisitorAvatar size={72} />
+                  <div className="min-w-0 flex-1">
+                    <div className="display text-2xl font-extrabold uppercase leading-tight text-purple-300">
+                      {VISITOR_CLASS.name}
+                    </div>
+                    <div className="text-xs font-extrabold uppercase text-slate-200">{VISITOR_CLASS.title}</div>
+                    <p className="mt-1 text-xs text-slate-400">{VISITOR_CLASS.blurb}</p>
+                  </div>
+                </div>
+
+                <div className="mt-3 rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-slate-300">
+                  <div className="font-bold text-purple-300">Observer Privileges:</div>
+                  <ul className="mt-1 list-disc space-y-1 pl-4 text-slate-300">
+                    <li>View Monthly & Yearly Worker Leaderboard</li>
+                    <li>View Site Zone Breakdown & report counts</li>
+                    <li>Read-only access — cannot submit reports or earn XP</li>
+                  </ul>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onVisitorEnter}
+                  className="display mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-purple-700 bg-purple-400 px-4 py-3.5 text-xl font-extrabold uppercase tracking-wide text-slate-950 transition active:translate-y-0.5"
+                >
+                  Enter as {VISITOR_CLASS.name}
+                </button>
+              </div>
+            </div>
+          )}
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 2. WORKER INTERFACE (3 Tabs: My Hero, Report Quest, Leaderboard)
+    // =========================================================================
+    function WorkerInterface({ state, worker, champs, syncing, onSyncNow, onSubmitReport, onToggleWear, onSwitchRole }) {
+      const [tab, setTab] = useState("hero");
+      const [boardMode, setBoardMode] = useState("month");
+      const [toast, setToast] = useState(null);
+      const [submitting, setSubmitting] = useState(false);
+      const scrollRef = useRef(null);
+
+      // Report Form States
+      const [photo, setPhoto] = useState(null);
+      const [tier, setTier] = useState(null);
+      const [fixed, setFixed] = useState(false);
+      const [fixPhoto, setFixPhoto] = useState(null);
+      const [zone, setZone] = useState("");
+      const [note, setNote] = useState("");
+      const [photoErr, setPhotoErr] = useState("");
+      const [fixPhotoErr, setFixPhotoErr] = useState("");
+
+      const adminZones = state.zones || [];
+
+      useEffect(() => {
+        if (adminZones.length === 0) {
+          setZone("");
+        } else if (!adminZones.includes(zone)) {
+          setZone(adminZones[0]);
+        }
+      }, [adminZones]);
+
+      useEffect(() => {
+        scrollRef.current?.scrollTo(0, 0);
+      }, [tab]);
+
+      useEffect(() => {
+        if (!toast) return;
+        const t = setTimeout(() => setToast(null), 2800);
+        return () => clearTimeout(t);
+      }, [toast]);
+
+      const nowTs = Date.now();
+      const badges = playerBadges(champs, worker.id);
+      const heroInfo = HERO_CLASSES[worker.cls];
+      const myReports = state.reports.filter((r) => r.playerId === worker.id).sort((a, b) => b.createdAt - a.createdAt);
+      const pendingXP = myReports.filter((r) => r.status === "pending").reduce((s, r) => s + calcXP(r.tier, r.fixed), 0);
+      const levelProgress = worker.xp % 100;
+      const rank = getRank(worker.xp);
+      const nextRank = getNextRank(worker.xp);
+      const hasYearlyBadge = badges.years.length > 0;
+
+      const handlePhotoUpload = async (e, targetSetter, errSetter) => {
+        const file = e.target.files?.[0];
+        e.target.value = "";
+        if (!file) return;
+        try {
+          const dataUrl = await compressImage(file);
+          targetSetter({ data: dataUrl });
+          errSetter("");
+        } catch {
+          errSetter("Could not read image. Please try a JPG or PNG.");
+        }
+      };
+
+      const canFix = isFixAllowed(tier);
+      const fixBonusActive = canFix && fixed && !!fixPhoto;
+
+      const missingStep = !photo
+        ? "1. Snap or upload observation photo"
+        : !note.trim()
+        ? "Explain what you observed"
+        : !tier
+        ? "2. Pick observation category"
+        : canFix && fixed && !fixPhoto
+        ? "Attach photo of the on-the-spot correction"
+        : adminZones.length === 0 || !zone
+        ? "Waiting for Admin to register site locations"
+        : null;
+
+      const handleCreateReport = async () => {
+        if (missingStep || submitting) return;
+        setSubmitting(true);
+        const appliedFixed = !!(canFix && fixed && fixPhoto);
+        await onSubmitReport({
+          photo,
+          tier,
+          fixed: appliedFixed,
+          fixPhoto: appliedFixed ? fixPhoto : null,
+          zone,
+          note: note.trim()
+        });
+        setSubmitting(false);
+        setToast({
+          title: "Quest Submitted!",
+          text: `+${calcXP(tier, appliedFixed)} XP synced for HSE verification`,
+          burst: true
+        });
+        setPhoto(null);
+        setTier(null);
+        setFixed(false);
+        setFixPhoto(null);
+        setNote("");
+        setTab("hero");
+      };
+
+      const curKey = boardMode === "month" ? monthKey(nowTs) : String(new Date(nowTs).getFullYear());
+      const rankedPlayers = state.players
+        .map((p) => ({ ...p, score: periodXP(p, curKey) }))
+        .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+
+      return (
+        <div className="relative mx-auto flex h-full max-w-md flex-col overflow-hidden bg-slate-950 sm:border-x-2 sm:border-slate-800">
+          <CompanyBanner />
+          {/* Header */}
+          <header className="flex items-center justify-between border-b-2 border-slate-800 px-4 py-2">
+            <div>
+              <div className="display text-2xl font-extrabold uppercase leading-none text-amber-400">Report Quest</div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                {GOOGLE_SCRIPT_URL ? "Cloud Sync Active" : "Local Mode"}
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {GOOGLE_SCRIPT_URL && (
+                <button
+                  onClick={onSyncNow}
+                  title="Refresh Sync"
+                  className="rounded-xl border-2 border-slate-700 bg-slate-900 p-2 text-slate-300 hover:border-sky-400"
+                >
+                  <Icon name="refresh" size={16} className={syncing ? "animate-spin text-sky-400" : ""} />
+                </button>
+              )}
+              <div className="flex items-center gap-2 rounded-full border-2 border-slate-700 bg-slate-900 py-0.5 pl-3 pr-1 text-sm font-bold">
+                <span className="tabular-nums text-emerald-300">{worker.xp} XP</span>
+                <HeroAvatar cls={worker.cls} size={30} framed={!!(worker.wear?.frame && hasYearlyBadge)} />
+              </div>
+              <button
+                onClick={onSwitchRole}
+                title="Switch User or Open HSE Admin"
+                className="rounded-xl border-2 border-slate-700 bg-slate-900 p-2 text-slate-300 hover:border-sky-400 hover:text-sky-300"
+              >
+                <Icon name="lock" size={16} />
+              </button>
+            </div>
+          </header>
+
+          {/* Main Scroll Area */}
+          <main ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-2">
+            {tab === "hero" && (
+              <>
+                <section className="rounded-2xl border-2 bg-slate-900 p-4" style={{ borderColor: heroInfo.color }}>
+                  <div className="flex items-center gap-3">
+                    <div className="bob">
+                      <HeroAvatar cls={worker.cls} size={96} framed={!!(worker.wear?.frame && hasYearlyBadge)} />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="display break-words text-3xl font-extrabold leading-none">{worker.name}</div>
+                      {worker.wear?.title && hasYearlyBadge && (
+                        <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-extrabold uppercase text-slate-950">
+                          <Icon name="crown" size={12} /> Safety Champion {badges.years[0]}
+                        </div>
+                      )}
+                      <div className="mt-1 text-sm font-extrabold" style={{ color: heroInfo.color }}>
+                        {heroInfo.name}
+                      </div>
+                      <div className="mt-0.5 flex items-center gap-1 text-xs font-semibold uppercase text-slate-300">
+                        <Icon name="users" size={13} />
+                        <span className="truncate">{worker.team}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Level & Progress */}
+                  <div className="mt-4 flex items-end justify-between">
+                    <div className="display text-2xl font-extrabold uppercase">
+                      Level {getLevel(worker.xp)} <span className="text-amber-400">{rank.name}</span>
+                    </div>
+                    <div className="text-sm font-bold tabular-nums">{levelProgress}/100 XP</div>
+                  </div>
+                  <div className="mt-1 h-5 overflow-hidden rounded-full border-2 border-slate-600 bg-slate-950">
+                    <div className="xpbar h-full rounded-full" style={{ width: `${levelProgress}%` }} />
+                  </div>
+                  <div className="mt-1.5 text-xs font-semibold text-slate-300">
+                    {100 - levelProgress} XP to Level {getLevel(worker.xp) + 1}
+                    {nextRank ? ` · ${(nextRank.level - 1) * 100 - worker.xp} XP to ${nextRank.name}` : " · Top rank reached"}
+                  </div>
+                </section>
+
+                {/* XP Summary Cards */}
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-950 p-3">
+                    <div className="text-xs font-bold uppercase text-emerald-300">Verified XP</div>
+                    <div className="display text-4xl font-extrabold tabular-nums">{worker.xp}</div>
+                  </div>
+                  <div className="rounded-2xl border-2 border-dashed border-amber-400 bg-slate-900 p-3">
+                    <div className="text-xs font-bold uppercase text-amber-300">Pending Verification</div>
+                    <div className="display text-4xl font-extrabold tabular-nums">{pendingXP}</div>
+                  </div>
+                </div>
+
+                {/* Big Primary CTA */}
+                <button
+                  onClick={() => setTab("report")}
+                  className="display mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-amber-700 bg-amber-400 px-4 py-3.5 text-xl font-extrabold uppercase tracking-wide text-slate-950 transition active:translate-y-0.5"
+                >
+                  <Icon name="zap" size={22} />
+                  Submit New Safety Report
+                </button>
+
+                {/* Badges */}
+                <SectionTitle>Achievement Badges</SectionTitle>
+                {badges.months.length + badges.years.length === 0 ? (
+                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-3 text-xs text-slate-300">
+                    Top the Monthly Leaderboard to earn a Monthly Champion badge, or top the Yearly Leaderboard for a gold frame and title.
+                  </p>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {badges.years.map((y) => (
+                      <div key={y} className="glow flex flex-col items-center rounded-2xl border-2 border-amber-300 bg-amber-950 p-2 text-center">
+                        <Icon name="crown" size={26} color="#ffd21f" />
+                        <span className="mt-1 text-[10px] font-extrabold uppercase">Yearly Champ</span>
+                        <span className="text-[10px] text-slate-300">{y}</span>
+                      </div>
+                    ))}
+                    {badges.months.map((m) => (
+                      <div key={m} className="flex flex-col items-center rounded-2xl border-2 border-sky-400 bg-slate-900 p-2 text-center">
+                        <Icon name="award" size={26} color="#38a8ff" />
+                        <span className="mt-1 text-[10px] font-extrabold uppercase">Monthly Champ</span>
+                        <span className="text-[10px] text-slate-300">{formatMonth(m)}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {hasYearlyBadge && (
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    {[["title", "Wear Title"], ["frame", "Wear Gold Frame"]].map(([k, lbl]) => (
+                      <button
+                        key={k}
+                        onClick={() => onToggleWear(k)}
+                        className={`rounded-xl border-2 py-2 text-xs font-extrabold ${
+                          worker.wear?.[k] ? "border-amber-300 bg-amber-400 text-slate-950" : "border-amber-400 text-amber-300"
+                        }`}
+                      >
+                        {worker.wear?.[k] ? `Wearing ${k} ✓` : lbl}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Worker's Personal Report History */}
+                <SectionTitle>My Submitted Quests ({myReports.length})</SectionTitle>
+                {myReports.length === 0 ? (
+                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">
+                    No reports submitted yet. Tap the yellow button above to log your first observation!
+                  </p>
+                ) : (
+                  <ul className="space-y-2">
+                    {myReports.map((r) => (
+                      <li key={r.id} className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-2.5">
+                        <div className="flex gap-3">
+                          <ReportPhoto photo={r.photo} alt="Observation photo" className="h-20 w-20 shrink-0 rounded-xl" />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <TierBadge tier={r.tier} />
+                              <span className="display text-lg font-extrabold tabular-nums">
+                                {r.status === "rejected" ? "0" : `+${r.status === "verified" ? r.awarded : calcXP(r.tier, r.fixed)}`} XP
+                              </span>
+                            </div>
+                            <div className="truncate text-sm font-semibold">{r.note}</div>
+                            <div className="text-xs text-slate-400">
+                              {r.zone} · {timeAgo(r.createdAt)}
+                            </div>
+                            <div className="mt-1 flex flex-wrap items-center gap-1">
+                              <StatusPill status={r.status} />
+                              {r.tier !== r.claimedTier && (
+                                <span className="text-[10px] text-slate-400">(HSE adjusted from {CATEGORIES[r.claimedTier].short})</span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        {r.fixed && r.fixPhoto && (
+                          <div className="mt-2 flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-2">
+                            <ReportPhoto photo={r.fixPhoto} alt="Correction photo" className="h-12 w-12 shrink-0 rounded-lg" />
+                            <div className="text-xs font-semibold text-emerald-300">
+                              Correction photo attached (+{FIX_BONUS} XP bonus)
+                            </div>
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
+
+            {tab === "report" && (
+              <>
+                <SectionTitle>1. Snap Observation Photo</SectionTitle>
+                {photo && (
+                  <div className="pop relative mb-2">
+                    <ReportPhoto photo={photo} alt="Observation photo" className="h-44 w-full rounded-2xl border-2 border-sky-400" />
+                    <button
+                      onClick={() => setPhoto(null)}
+                      aria-label="Remove photo"
+                      className="absolute right-2 top-2 rounded-full bg-slate-950 p-2 text-white"
+                    >
+                      <Icon name="x" size={18} />
+                    </button>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-sky-400 bg-sky-950 py-3 font-bold text-sky-200">
+                    <Icon name="camera" size={20} />
+                    Take Photo
+                    <input type="file" accept="image/*" capture="environment" onChange={(e) => handlePhotoUpload(e, setPhoto, setPhotoErr)} className="sr-only" />
+                  </label>
+                  <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-sky-400 bg-sky-950 py-3 font-bold text-sky-200">
+                    <Icon name="upload" size={20} />
+                    Upload Gallery
+                    <input type="file" accept="image/*" onChange={(e) => handlePhotoUpload(e, setPhoto, setPhotoErr)} className="sr-only" />
+                  </label>
+                </div>
+                {photoErr && <p className="mt-1 text-xs font-bold text-rose-400">{photoErr}</p>}
+
+                <label htmlFor="obs-note" className="mb-1 mt-3 block text-sm font-bold">
+                  What did you observe?
+                </label>
+                <textarea
+                  id="obs-note"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  maxLength={200}
+                  rows={3}
+                  placeholder="Describe the observation clearly..."
+                  className="field resize-none"
+                />
+
+                <SectionTitle>2. Select Category</SectionTitle>
+                <div className="space-y-2">
+                  {Object.entries(CATEGORIES).map(([key, cat]) => {
+                    const selected = tier === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => {
+                          setTier(key);
+                          if (!isFixAllowed(key)) {
+                            setFixed(false);
+                            setFixPhoto(null);
+                            setFixPhotoErr("");
+                          }
+                        }}
+                        className="flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition active:scale-[.98]"
+                        style={{
+                          borderColor: cat.color,
+                          background: selected ? cat.color : "#0f172a",
+                          color: selected ? "#050a14" : undefined
+                        }}
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="display block text-xl font-extrabold uppercase leading-tight">{cat.label}</span>
+                          <span className="block text-xs font-semibold opacity-80">
+                            {cat.eg} {cat.allowFix ? "· Correction bonus eligible" : "· No correction bonus"}
+                          </span>
+                        </span>
+                        <span className="display shrink-0 text-2xl font-extrabold" style={{ color: selected ? undefined : cat.color }}>
+                          +{cat.xp} XP
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {canFix && (
+                  <div
+                    className={`mt-3 rounded-2xl border-2 p-3 ${
+                      fixed ? "border-emerald-400 bg-emerald-950/70" : "border-slate-700 bg-slate-900"
+                    }`}
+                  >
+                    <label className="flex cursor-pointer items-start gap-3">
+                      <input
+                        type="checkbox"
+                        checked={fixed}
+                        onChange={(e) => {
+                          const checked = e.target.checked;
+                          setFixed(checked);
+                          if (!checked) {
+                            setFixPhoto(null);
+                            setFixPhotoErr("");
+                          }
+                        }}
+                        className="mt-0.5 h-6 w-6 shrink-0 accent-emerald-500"
+                      />
+                      <span className="text-sm font-bold">
+                        I corrected/secured this UA/UC on the spot (+{FIX_BONUS} Bonus XP)
+                        <span className="mt-0.5 block text-xs font-medium text-emerald-300">
+                          Photo of the completed correction is required.
+                        </span>
+                      </span>
+                    </label>
+
+                    {fixed && (
+                      <div className="mt-3 border-t border-emerald-500/30 pt-3">
+                        <div className="mb-2 text-xs font-bold uppercase text-emerald-300">
+                          Photo of Correction (Required for +{FIX_BONUS} XP)
+                        </div>
+                        {fixPhoto ? (
+                          <div className="pop relative mb-2">
+                            <ReportPhoto photo={fixPhoto} alt="After correction photo" className="h-36 w-full rounded-xl border-2 border-emerald-400" />
+                            <button
+                              type="button"
+                              onClick={() => setFixPhoto(null)}
+                              aria-label="Remove correction photo"
+                              className="absolute right-2 top-2 rounded-full bg-slate-950 p-1.5 text-white"
+                            >
+                              <Icon name="x" size={16} />
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="grid grid-cols-2 gap-2">
+                            <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-400 bg-emerald-950 py-2.5 text-xs font-extrabold text-emerald-200">
+                              <Icon name="camera" size={16} />
+                              Snap Fix Photo
+                              <input type="file" accept="image/*" capture="environment" onChange={(e) => handlePhotoUpload(e, setFixPhoto, setFixPhotoErr)} className="sr-only" />
+                            </label>
+                            <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border-2 border-emerald-400 bg-emerald-950 py-2.5 text-xs font-extrabold text-emerald-200">
+                              <Icon name="upload" size={16} />
+                              Upload Fix Photo
+                              <input type="file" accept="image/*" onChange={(e) => handlePhotoUpload(e, setFixPhoto, setFixPhotoErr)} className="sr-only" />
+                            </label>
+                          </div>
+                        )}
+                        {fixPhotoErr && <p className="mt-1 text-xs font-bold text-rose-400">{fixPhotoErr}</p>}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <SectionTitle>3. Site Location / Zone</SectionTitle>
+                {adminZones.length === 0 ? (
+                  <div className="rounded-2xl border-2 border-amber-500/50 bg-amber-950/30 p-3 text-xs font-semibold text-amber-200">
+                    No site locations registered yet. Ask the HSE Admin to add site locations in the Admin Console.
+                  </div>
+                ) : (
+                  <select value={zone} onChange={(e) => setZone(e.target.value)} className="field">
+                    {adminZones.map((z) => (
+                      <option key={z} value={z}>{z}</option>
+                    ))}
+                  </select>
+                )}
+
+                <div className="sticky bottom-0 -mx-4 mt-4 bg-slate-950 px-4 py-3">
+                  <button
+                    onClick={handleCreateReport}
+                    disabled={!!missingStep || submitting}
+                    className="display flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-amber-700 bg-amber-400 px-4 py-3.5 text-xl font-extrabold uppercase tracking-wide text-slate-950 transition active:translate-y-0.5 disabled:opacity-40"
+                  >
+                    <Icon name="zap" size={22} />
+                    {submitting ? "Syncing to Cloud..." : missingStep || `Submit Quest · +${calcXP(tier, fixBonusActive)} XP`}
+                  </button>
+                </div>
+              </>
+            )}
+
+            {tab === "board" && (
+              <>
+                <div className="mt-2 grid grid-cols-2 gap-1 rounded-2xl border-2 border-slate-700 bg-slate-900 p-1">
+                  {[["month", "Monthly", "award"], ["year", "Yearly", "crown"]].map(([m, label, ic]) => (
+                    <button
+                      key={m}
+                      onClick={() => setBoardMode(m)}
+                      className={`display flex items-center justify-center gap-1.5 rounded-xl py-2 text-lg font-extrabold uppercase ${
+                        boardMode === m ? "bg-amber-400 text-slate-950" : "text-slate-300"
+                      }`}
+                    >
+                      <Icon name={ic} size={18} />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <SectionTitle>{boardMode === "month" ? formatMonth(curKey) : `Year ${curKey}`} Standings</SectionTitle>
+                {rankedPlayers.length === 0 ? (
+                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">
+                    No workers registered yet.
+                  </p>
+                ) : (
+                  <ol className="space-y-2">
+                    {rankedPlayers.map((p, idx) => {
+                      const isMe = p.id === worker.id;
+                      const rankNum = p.score > 0 ? idx + 1 : null;
+                      const medalColors = ["#ffd21f", "#d5deea", "#e08a4a"];
+                      const medalColor = rankNum && rankNum <= 3 ? medalColors[rankNum - 1] : undefined;
+                      const pBadges = playerBadges(champs, p.id);
+                      return (
+                        <li
+                          key={p.id}
+                          className={`flex items-center gap-2 rounded-2xl border-2 p-2 ${
+                            isMe ? "glow border-amber-400 bg-amber-950" : "border-slate-700 bg-slate-900"
+                          }`}
+                          style={!isMe && medalColor ? { borderColor: medalColor } : undefined}
+                        >
+                          <div className="flex w-9 shrink-0 flex-col items-center">
+                            {medalColor && <Icon name="medal" size={22} color={medalColor} />}
+                            <span className="display text-lg font-extrabold leading-none tabular-nums" style={{ color: medalColor }}>
+                              {rankNum ?? "–"}
+                            </span>
+                          </div>
+                          <HeroAvatar cls={p.cls} size={48} framed={!!(p.wear?.frame && pBadges.years.length)} />
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate font-bold">
+                              {p.name}
+                              {isMe && <span className="ml-1 rounded bg-amber-400 px-1 text-[10px] font-extrabold text-slate-950">YOU</span>}
+                            </div>
+                            <div className="truncate text-xs uppercase text-slate-400">{p.team} · Lv {getLevel(p.xp)}</div>
+                          </div>
+                          <div className="shrink-0 text-right">
+                            <div className="display text-2xl font-extrabold leading-none tabular-nums">{p.score}</div>
+                            <div className="text-[10px] font-bold text-slate-400">XP</div>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+              </>
+            )}
+          </main>
+
+          {/* Worker 3-Tab Bottom Navigation */}
+          <nav className="grid grid-cols-3 border-t-2 border-slate-700 bg-slate-900">
+            {[
+              ["hero", "My Hero", "shield"],
+              ["report", "Report Quest", "report"],
+              ["board", "Leaderboard", "trophy"]
+            ].map(([id, label, iconName]) => (
+              <button
+                key={id}
+                onClick={() => setTab(id)}
+                className={`flex flex-col items-center gap-0.5 border-t-4 py-2 text-[11px] font-extrabold ${
+                  tab === id ? "border-amber-400 bg-slate-800 text-amber-300" : "border-transparent text-slate-300"
+                }`}
+              >
+                <Icon name={iconName} size={22} />
+                {label}
+              </button>
+            ))}
+          </nav>
+
+          {/* Toast Feedback */}
+          {toast && (
+            <div className="pointer-events-none absolute inset-x-4 top-16 z-20">
+              <div className="pop relative rounded-2xl border-b-4 border-amber-700 bg-amber-400 p-4 text-center text-slate-950 shadow-2xl">
+                <div className="display text-2xl font-extrabold uppercase leading-tight">{toast.title}</div>
+                <div className="text-sm font-bold">{toast.text}</div>
+                {toast.burst && <ConfettiBurst />}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 3. HSE ADMIN INTERFACE (Queue Verification, Locations & Logs, Worker Editor)
+    // =========================================================================
+    // =========================================================================
+    // 2B. VISITOR INTERFACE (Observer Only: Leaderboard & Site Zone Stats)
+    // =========================================================================
+    function VisitorInterface({ state, champs, syncing, onSyncNow, onExitVisitor }) {
+      const [view, setView] = useState("board");
+      const [boardMode, setBoardMode] = useState("month");
+
+      const nowTs = Date.now();
+      const curKey = boardMode === "month" ? monthKey(nowTs) : String(new Date(nowTs).getFullYear());
+      const rankedPlayers = state.players
+        .map((p) => ({ ...p, score: periodXP(p, curKey) }))
+        .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+
+      const adminZones = state.zones || [];
+      const allKnownZones = [...new Set([...adminZones, ...state.reports.map((r) => r.zone).filter(Boolean)])];
+      const zoneStats = allKnownZones.map((z) => ({
+        zone: z,
+        total: state.reports.filter((r) => r.zone === z && r.status !== "rejected").length,
+        verified: state.reports.filter((r) => r.zone === z && r.status === "verified").length,
+        pending: state.reports.filter((r) => r.zone === z && r.status === "pending").length
+      }));
+
+      return (
+        <div className="relative mx-auto flex h-full max-w-md flex-col overflow-hidden bg-slate-950 sm:border-x-2 sm:border-slate-800">
+          <CompanyBanner />
+          <header className="flex items-center justify-between border-b-2 border-purple-900/70 bg-slate-900 px-4 py-2">
+            <div className="flex items-center gap-2.5">
+              <VisitorAvatar size={38} />
+              <div>
+                <div className="display text-xl font-extrabold uppercase leading-none text-purple-300">
+                  {VISITOR_CLASS.name}
+                </div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Visitor Observer · View Only
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {GOOGLE_SCRIPT_URL && (
+                <button
+                  type="button"
+                  onClick={onSyncNow}
+                  title="Refresh Sync"
+                  className="rounded-xl border-2 border-slate-700 bg-slate-800 p-2 text-slate-300 hover:border-purple-400"
+                >
+                  <Icon name="refresh" size={16} className={syncing ? "animate-spin text-purple-300" : ""} />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={onExitVisitor}
+                className="flex items-center gap-1 rounded-xl border-2 border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-extrabold text-slate-200 hover:border-purple-400"
+              >
+                <Icon name="logout" size={14} />
+                Exit
+              </button>
+            </div>
+          </header>
+
+          <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-3">
+            <div className="rounded-2xl border border-purple-400/40 bg-purple-950/25 p-3 text-xs text-purple-200">
+              <span className="font-extrabold uppercase">{VISITOR_CLASS.name} (Observer):</span> Viewing live site safety leaderboard and zone statistics. Quest submission is disabled for visitors.
+            </div>
+
+            {view === "board" ? (
+              <>
+                <div className="mt-3 grid grid-cols-2 gap-1 rounded-2xl border-2 border-slate-700 bg-slate-900 p-1">
+                  {[["month", "Monthly", "award"], ["year", "Yearly", "crown"]].map(([m, label, ic]) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setBoardMode(m)}
+                      className={`display flex items-center justify-center gap-1.5 rounded-xl py-2 text-lg font-extrabold uppercase ${
+                        boardMode === m ? "bg-purple-400 text-slate-950" : "text-slate-300"
+                      }`}
+                    >
+                      <Icon name={ic} size={18} />
+                      {label}
+                    </button>
+                  ))}
+                </div>
+
+                <SectionTitle>{boardMode === "month" ? formatMonth(curKey) : `Year ${curKey}`} Standings</SectionTitle>
+                {rankedPlayers.length === 0 ? (
+                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">
+                    No workers registered yet.
+                  </p>
+                ) : (
+                  <ol className="space-y-2">
+                    {rankedPlayers.map((p, idx) => {
+                      const rankNum = p.score > 0 ? idx + 1 : null;
+                      const medalColors = ["#ffd21f", "#d5deea", "#e08a4a"];
+                      const medalColor = rankNum && rankNum <= 3 ? medalColors[rankNum - 1] : undefined;
+                      const pBadges = playerBadges(champs, p.id);
+                      return (
+                        <li
+                          key={p.id}
+                          className="flex items-center gap-2 rounded-2xl border-2 border-slate-700 bg-slate-900 p-2"
+                          style={medalColor ? { borderColor: medalColor } : undefined}
+                        >
+                          <div className="flex w-9 shrink-0 flex-col items-center">
+                            {medalColor && <Icon name="medal" size={22} color={medalColor} />}
+                            <span className="display text-lg font-extrabold leading-none tabular-nums" style={{ color: medalColor }}>
+                              {rankNum ?? "–"}
+                            </span>
+                          </div>
+                          <HeroAvatar cls={p.cls} size={48} framed={!!(p.wear?.frame && pBadges.years.length)} />
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate font-bold text-slate-100">{p.name}</div>
+                            <div className="truncate text-xs uppercase text-slate-400">{p.team} · Lv {getLevel(p.xp)}</div>
+                          </div>
+                          <div className="shrink-0 text-right">
+                            <div className="display text-2xl font-extrabold leading-none tabular-nums text-purple-300">{p.score}</div>
+                            <div className="text-[10px] font-bold text-slate-400">XP</div>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+              </>
+            ) : (
+              <>
+                <SectionTitle>Site Zone Breakdown</SectionTitle>
+                {zoneStats.length === 0 ? (
+                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-xs text-slate-400">
+                    No site locations registered yet.
+                  </p>
+                ) : (
+                  <div className="space-y-2.5">
+                    {zoneStats.map((z) => (
+                      <div key={z.zone} className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-1.5 text-sm font-bold text-slate-100">
+                            <Icon name="pin" size={15} color="#c084fc" />
+                            <span>{z.zone}</span>
+                          </div>
+                          <div className="display text-xl font-extrabold text-purple-300">{z.total} Active</div>
+                        </div>
+                        <div className="mt-2 flex items-center gap-4 text-xs text-slate-400">
+                          <span className="text-emerald-300 font-semibold">{z.verified} Verified</span>
+                          <span className="text-amber-300 font-semibold">{z.pending} Pending</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </main>
+
+          <nav className="grid grid-cols-2 border-t-2 border-slate-700 bg-slate-900">
+            {[
+              ["board", "Leaderboard", "trophy"],
+              ["zones", "Zone Stats", "pin"]
+            ].map(([id, label, iconName]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setView(id)}
+                className={`flex flex-col items-center gap-0.5 border-t-4 py-2 text-[11px] font-extrabold ${
+                  view === id ? "border-purple-400 bg-slate-800 text-purple-300" : "border-transparent text-slate-300"
+                }`}
+              >
+                <Icon name={iconName} size={22} />
+                {label}
+              </button>
+            ))}
+          </nav>
+        </div>
+      );
+    }
+
+    function AdminInterface({
+      state,
+      syncing,
+      onSyncNow,
+      onApprove,
+      onReject,
+      onAwardBonus,
+      onEditPlayer,
+      onAddZone,
+      onRemoveZone,
+      onChangePin,
+      onClearAllData,
+      onExitAdmin
+    }) {
+      const [tab, setTab] = useState("queue");
+      const [adminBoardMode, setAdminBoardMode] = useState("month");
+      const [zoneFilter, setZoneFilter] = useState("ALL");
+      const [toast, setToast] = useState(null);
+      const [newPin, setNewPin] = useState(state.adminPin || DEFAULT_ADMIN_PIN);
+
+      const [newZoneInput, setNewZoneInput] = useState("");
+      const [editingPlayerId, setEditingPlayerId] = useState(null);
+      const [editName, setEditName] = useState("");
+      const [editTeam, setEditTeam] = useState("");
+
+      useEffect(() => {
+        if (!toast) return;
+        const t = setTimeout(() => setToast(null), 2600);
+        return () => clearTimeout(t);
+      }, [toast]);
+
+      const adminZones = state.zones || [];
+      const adminNowTs = Date.now();
+      const adminChamps = computeChampions(state, adminNowTs);
+      const adminCurKey = adminBoardMode === "month" ? monthKey(adminNowTs) : String(new Date(adminNowTs).getFullYear());
+      const adminRankedPlayers = state.players
+        .map((p) => ({ ...p, score: periodXP(p, adminCurKey) }))
+        .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+
+      const pendingReports = state.reports
+        .filter((r) => r.status === "pending" && (zoneFilter === "ALL" || r.zone === zoneFilter))
+        .sort((a, b) => CATEGORIES[b.tier].xp - CATEGORIES[a.tier].xp || a.createdAt - b.createdAt);
+
+      const verifiedCount = state.reports.filter((r) => r.status === "verified").length;
+      const pendingCount = state.reports.filter((r) => r.status === "pending").length;
+
+      const allKnownZones = [...new Set([...adminZones, ...state.reports.map((r) => r.zone).filter(Boolean)])];
+      const zoneStats = allKnownZones.map((z) => ({
+        zone: z,
+        total: state.reports.filter((r) => r.zone === z && r.status !== "rejected").length,
+        pending: state.reports.filter((r) => r.zone === z && r.status === "pending").length
+      }));
+
+      const handleCreateZone = async (e) => {
+        e.preventDefault();
+        const cleanZone = newZoneInput.trim();
+        if (!cleanZone) return;
+        if (adminZones.some((z) => z.toLowerCase() === cleanZone.toLowerCase())) {
+          setToast({ title: "Already Registered", text: "This site location already exists.", bad: true });
+          return;
+        }
+        await onAddZone(cleanZone);
+        setNewZoneInput("");
+        setToast({ title: "Location Synced", text: `"${cleanZone}" is now live on all Worker phones.` });
+      };
+
+      const startEditingWorker = (p) => {
+        setEditingPlayerId(p.id);
+        setEditName(p.name);
+        setEditTeam(p.team);
+      };
+
+      const saveWorkerEdit = async (playerId) => {
+        const cleanName = editName.trim();
+        const cleanTeam = toUpperClean(editTeam.trim());
+        if (!cleanName || !cleanTeam) return;
+        await onEditPlayer(playerId, cleanName, cleanTeam);
+        setEditingPlayerId(null);
+        setToast({ title: "Worker Updated", text: `${cleanName} (${cleanTeam}) synced.` });
+      };
+
+      const exportCSV = () => {
+        const headers = [
+          "Report ID",
+          "Date",
+          "Worker Name",
+          "Company Name",
+          "Zone",
+          "Claimed Category",
+          "Verified Category",
+          "UA/UC Correction Bonus",
+          "Has Correction Photo",
+          "Status",
+          "Awarded XP",
+          "Observation Note"
+        ];
+        const rows = state.reports.map((r) => {
+          const p = state.players.find((pl) => pl.id === r.playerId);
+          return [
+            r.id,
+            new Date(r.createdAt).toLocaleString(),
+            `"${(p?.name || "Unknown").replace(/"/g, '""')}"`,
+            `"${(p?.team || "").replace(/"/g, '""')}"`,
+            `"${r.zone}"`,
+            CATEGORIES[r.claimedTier]?.label || r.claimedTier,
+            CATEGORIES[r.tier]?.label || r.tier,
+            r.fixed ? "Yes" : "No",
+            r.fixPhoto ? "Yes" : "No",
+            r.status.toUpperCase(),
+            r.awarded || 0,
+            `"${(r.note || "").replace(/"/g, '""')}"`
+          ].join(",");
+        });
+        const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", `Report_Quest_HSE_Log_${new Date().toISOString().slice(0, 10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setToast({ title: "CSV Exported", text: "HSE safety log downloaded to your device." });
+      };
+
+      return (
+        <div className="relative mx-auto flex h-full max-w-2xl flex-col overflow-hidden bg-slate-950 sm:border-x-2 sm:border-slate-800">
+          <CompanyBanner />
+          {/* Admin Top Bar */}
+          <header className="flex items-center justify-between border-b-2 border-sky-900/70 bg-slate-900 px-4 py-2.5">
+            <div className="flex items-center gap-2">
+              <div className="rounded-lg bg-sky-400 p-1.5 text-slate-950">
+                <Icon name="verify" size={20} />
+              </div>
+              <div>
+                <div className="display text-2xl font-extrabold uppercase leading-none text-sky-300">HSE Admin Console</div>
+                <span className="text-[11px] font-bold text-slate-400">
+                  {GOOGLE_SCRIPT_URL ? "Synced with Google Drive Sheet" : "Local Mode (No Script URL set)"}
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {GOOGLE_SCRIPT_URL && (
+                <button
+                  onClick={onSyncNow}
+                  title="Refresh Sync"
+                  className="rounded-xl border-2 border-slate-600 bg-slate-800 p-2 text-slate-200 hover:border-sky-400"
+                >
+                  <Icon name="refresh" size={16} className={syncing ? "animate-spin text-sky-400" : ""} />
+                </button>
+              )}
+              <button
+                onClick={onExitAdmin}
+                className="flex items-center gap-1.5 rounded-xl border-2 border-slate-600 bg-slate-800 px-3 py-1.5 text-xs font-extrabold text-slate-200 hover:border-amber-400 hover:text-amber-300"
+              >
+                <Icon name="logout" size={14} />
+                Exit Admin
+              </button>
+            </div>
+          </header>
+
+          {/* Admin Main Content */}
+          <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-3">
+            {/* Top KPI Summary Strip */}
+            <div className="grid grid-cols-3 gap-2.5">
+              <div className="rounded-2xl border-2 border-amber-400 bg-amber-950/50 p-2.5 text-center">
+                <div className="text-[11px] font-bold uppercase text-amber-300">Pending Review</div>
+                <div className="display text-3xl font-extrabold tabular-nums text-white">{pendingCount}</div>
+              </div>
+              <div className="rounded-2xl border-2 border-emerald-400 bg-emerald-950/50 p-2.5 text-center">
+                <div className="text-[11px] font-bold uppercase text-emerald-300">Verified Safe</div>
+                <div className="display text-3xl font-extrabold tabular-nums text-white">{verifiedCount}</div>
+              </div>
+              <div className="rounded-2xl border-2 border-sky-400 bg-sky-950/50 p-2.5 text-center">
+                <div className="text-[11px] font-bold uppercase text-sky-300">Registered Workers</div>
+                <div className="display text-3xl font-extrabold tabular-nums text-white">{state.players.length}</div>
+              </div>
+            </div>
+
+            {tab === "queue" && (
+              <>
+                <div className="mt-4 flex items-center justify-between gap-2">
+                  <h2 className="display text-lg font-extrabold uppercase tracking-wider text-slate-100">
+                    Verification Queue ({pendingReports.length})
+                  </h2>
+                  <select
+                    value={zoneFilter}
+                    onChange={(e) => setZoneFilter(e.target.value)}
+                    className="rounded-xl border-2 border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-slate-200"
+                  >
+                    <option value="ALL">All Site Zones</option>
+                    {allKnownZones.map((z) => (
+                      <option key={z} value={z}>{z}</option>
+                    ))}
+                  </select>
+                </div>
+
+                {pendingReports.length === 0 ? (
+                  <div className="mt-3 rounded-2xl border-2 border-slate-700 bg-slate-900 p-8 text-center">
+                    <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-950 text-emerald-400">
+                      <Icon name="check" size={26} />
+                    </div>
+                    <div className="font-bold text-emerald-300">No Pending Reports</div>
+                    <p className="mt-1 text-xs text-slate-400">Worker submissions will appear here automatically for HSE verification.</p>
+                  </div>
+                ) : (
+                  <ul className="mt-3 space-y-3">
+                    {pendingReports.map((r) => {
+                      const player = state.players.find((p) => p.id === r.playerId);
+                      return (
+                        <AdminQueueCard
+                          key={r.id}
+                          report={r}
+                          player={player}
+                          onApprove={async (id, tier, fixed) => {
+                            await onApprove(id, tier, fixed);
+                            setToast({ title: "Report Verified", text: `+${calcXP(tier, fixed)} XP synced to ${player?.name}` });
+                          }}
+                          onReject={async (id) => {
+                            await onReject(id);
+                            setToast({ title: "Report Rejected", text: "Marked as rejected.", bad: true });
+                          }}
+                        />
+                      );
+                    })}
+                  </ul>
+                )}
+              </>
+            )}
+
+            {tab === "logs" && (
+              <>
+                <SectionTitle>Register Site Location / Zone</SectionTitle>
+                <p className="mb-2 text-xs text-slate-400">
+                  Locations registered here automatically appear in the Worker report dropdown across all phones.
+                </p>
+                <form onSubmit={handleCreateZone} className="flex gap-2">
+                  <input
+                    type="text"
+                    value={newZoneInput}
+                    onChange={(e) => setNewZoneInput(e.target.value)}
+                    placeholder="Enter new site location / zone..."
+                    maxLength={60}
+                    className="field !py-2.5"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!newZoneInput.trim()}
+                    className="flex shrink-0 items-center gap-1 rounded-xl bg-sky-400 px-4 text-xs font-extrabold uppercase text-slate-950 disabled:opacity-40"
+                  >
+                    <Icon name="plus" size={16} />
+                    Add
+                  </button>
+                </form>
+
+                {adminZones.length === 0 ? (
+                  <div className="mt-2 rounded-2xl border-2 border-dashed border-slate-700 bg-slate-900 p-3 text-xs text-slate-400">
+                    No locations registered yet. Add your first site zone above so workers can submit reports.
+                  </div>
+                ) : (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {adminZones.map((z) => (
+                      <div key={z} className="flex items-center gap-2 rounded-xl border border-sky-500/40 bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-100">
+                        <Icon name="pin" size={13} color="#38a8ff" />
+                        <span>{z}</span>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await onRemoveZone(z);
+                            if (zoneFilter === z) setZoneFilter("ALL");
+                            setToast({ title: "Location Removed", text: `"${z}" removed from active list.`, bad: true });
+                          }}
+                          title="Remove location"
+                          className="ml-1 text-slate-400 hover:text-rose-400"
+                        >
+                          <Icon name="x" size={14} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <SectionTitle
+                  right={
+                    <button
+                      onClick={exportCSV}
+                      className="flex items-center gap-1.5 rounded-xl bg-emerald-400 px-3 py-1.5 text-xs font-extrabold text-slate-950"
+                    >
+                      <Icon name="download" size={14} />
+                      Export CSV Report
+                    </button>
+                  }
+                >
+                  Site Zone Breakdown
+                </SectionTitle>
+
+                {zoneStats.length === 0 ? (
+                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-xs text-slate-400">
+                    No site locations registered yet.
+                  </p>
+                ) : (
+                  <div className="space-y-2 rounded-2xl border-2 border-slate-700 bg-slate-900 p-3">
+                    {zoneStats.map((z) => (
+                      <div key={z.zone} className="flex items-center justify-between border-b border-slate-800 pb-2 last:border-b-0 last:pb-0">
+                        <div>
+                          <div className="text-sm font-bold text-slate-100">{z.zone}</div>
+                          <div className="text-xs text-slate-400">{z.pending} pending review</div>
+                        </div>
+                        <div className="display text-xl font-extrabold text-sky-300">{z.total} Reports</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <SectionTitle>Verification History</SectionTitle>
+                {state.reports.filter((r) => r.status !== "pending").length === 0 ? (
+                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-xs text-slate-400">
+                    No verified or rejected reports recorded yet.
+                  </p>
+                ) : (
+                  <ul className="space-y-2.5">
+                    {state.reports
+                      .filter((r) => r.status !== "pending")
+                      .sort((a, b) => b.createdAt - a.createdAt)
+                      .map((r) => {
+                        const p = state.players.find((pl) => pl.id === r.playerId);
+                        const safeSlug = `${(p?.name || "worker").replace(/[^a-z0-9]+/gi, "_")}_${(r.zone || "zone").replace(/[^a-z0-9]+/gi, "_")}_${r.id}`;
+                        return (
+                          <li key={r.id} className="rounded-xl border border-slate-700 bg-slate-900 p-3">
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center gap-2">
+                                  <TierBadge tier={r.tier} />
+                                  <span className="truncate text-xs font-bold uppercase text-slate-200">{p?.name} ({p?.team})</span>
+                                </div>
+                                <div className="mt-1 text-xs font-medium text-slate-200">{r.note}</div>
+                                <div className="mt-0.5 text-[11px] text-slate-400">
+                                  {r.zone} · {timeAgo(r.createdAt)} {r.fixed && r.fixPhoto ? "· Correction Photo Verified" : ""}
+                                </div>
+                              </div>
+                              <div className="shrink-0 text-right">
+                                <StatusPill status={r.status} />
+                                <div className="mt-1 text-xs font-extrabold text-emerald-300">+{r.awarded} XP</div>
+                              </div>
+                            </div>
+
+                            {(r.photo || r.fixPhoto) && (
+                              <div className="mt-2.5 grid grid-cols-1 gap-2.5 border-t border-slate-800 pt-2.5 sm:grid-cols-2">
+                                {r.photo && (
+                                  <div className="rounded-xl border border-slate-800 bg-slate-950 p-2">
+                                    <div className="mb-1.5 flex items-center justify-between gap-2">
+                                      <span className="text-[10px] font-bold uppercase text-sky-300">Observation Photo</span>
+                                      <button
+                                        type="button"
+                                        onClick={() => downloadPhoto(r.photo, `${safeSlug}_observation.jpg`)}
+                                        className="inline-flex items-center gap-1 rounded-lg bg-sky-400 px-2 py-1 text-[10px] font-extrabold uppercase text-slate-950 hover:bg-sky-300"
+                                      >
+                                        <Icon name="download" size={12} />
+                                        Save Photo
+                                      </button>
+                                    </div>
+                                    <ReportPhoto photo={r.photo} alt="Verified observation photo" className="h-36 w-full rounded-lg" />
+                                  </div>
+                                )}
+                                {r.fixPhoto && (
+                                  <div className="rounded-xl border border-emerald-900/60 bg-emerald-950/20 p-2">
+                                    <div className="mb-1.5 flex items-center justify-between gap-2">
+                                      <span className="text-[10px] font-bold uppercase text-emerald-300">Correction Photo</span>
+                                      <button
+                                        type="button"
+                                        onClick={() => downloadPhoto(r.fixPhoto, `${safeSlug}_correction.jpg`)}
+                                        className="inline-flex items-center gap-1 rounded-lg bg-emerald-400 px-2 py-1 text-[10px] font-extrabold uppercase text-slate-950 hover:bg-emerald-300"
+                                      >
+                                        <Icon name="download" size={12} />
+                                        Save Fix
+                                      </button>
+                                    </div>
+                                    <ReportPhoto photo={r.fixPhoto} alt="Verified correction photo" className="h-36 w-full rounded-lg" />
+                                  </div>
+                                )}
+                              </div>
+                            )}
+                          </li>
+                        );
+                      })}
+                  </ul>
+                )}
+              </>
+            )}
+
+            {tab === "roster" && (
+              <>
+                <SectionTitle
+                  right={
+                    <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-700 bg-slate-900 p-0.5">
+                      {[["month", "Monthly"], ["year", "Yearly"]].map(([m, label]) => (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => setAdminBoardMode(m)}
+                          className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold uppercase ${
+                            adminBoardMode === m ? "bg-sky-400 text-slate-950" : "text-slate-300"
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  }
+                >
+                  Leaderboard · {adminBoardMode === "month" ? formatMonth(adminCurKey) : `Year ${adminCurKey}`}
+                </SectionTitle>
+                {adminRankedPlayers.length === 0 ? (
+                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-xs text-slate-400">
+                    No workers registered yet.
+                  </p>
+                ) : (
+                  <ol className="space-y-2">
+                    {adminRankedPlayers.map((p, idx) => {
+                      const rankNum = p.score > 0 ? idx + 1 : null;
+                      const medalColors = ["#ffd21f", "#d5deea", "#e08a4a"];
+                      const medalColor = rankNum && rankNum <= 3 ? medalColors[rankNum - 1] : undefined;
+                      const pBadges = playerBadges(adminChamps, p.id);
+                      return (
+                        <li
+                          key={p.id}
+                          className="flex items-center gap-2 rounded-2xl border-2 border-slate-700 bg-slate-900 p-2"
+                          style={medalColor ? { borderColor: medalColor } : undefined}
+                        >
+                          <div className="flex w-8 shrink-0 flex-col items-center">
+                            {medalColor && <Icon name="medal" size={20} color={medalColor} />}
+                            <span className="display text-base font-extrabold leading-none tabular-nums" style={{ color: medalColor }}>
+                              {rankNum ?? "–"}
+                            </span>
+                          </div>
+                          <HeroAvatar cls={p.cls} size={42} framed={!!(p.wear?.frame && pBadges.years.length)} />
+                          <div className="min-w-0 flex-1">
+                            <div className="truncate font-bold text-slate-100">{p.name}</div>
+                            <div className="truncate text-xs uppercase text-slate-400">{p.team} · Lv {getLevel(p.xp)}</div>
+                          </div>
+                          <div className="shrink-0 text-right">
+                            <div className="display text-xl font-extrabold leading-none tabular-nums text-sky-300">{p.score}</div>
+                            <div className="text-[10px] font-bold text-slate-400">XP</div>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+
+                <SectionTitle>Registered Workers (Edit Name/Company & Bonus XP)</SectionTitle>
+                <p className="mb-3 text-xs text-slate-400">
+                  Tap <strong>Edit</strong> to fix worker name or company spelling mistakes, or award +25 Bonus XP.
+                </p>
+                {state.players.length === 0 ? (
+                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-xs text-slate-400">
+                    No workers have registered yet.
+                  </p>
+                ) : (
+                  <ul className="space-y-2.5">
+                    {[...state.players]
+                      .sort((a, b) => b.xp - a.xp)
+                      .map((p) => {
+                        const isEditing = editingPlayerId === p.id;
+                        return (
+                          <li key={p.id} className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-3">
+                            {isEditing ? (
+                              <div className="space-y-2.5">
+                                <div className="text-xs font-extrabold uppercase text-sky-300">Edit Worker Details</div>
+                                <div>
+                                  <label className="mb-1 block text-[11px] font-bold uppercase text-slate-400">Worker Name</label>
+                                  <input
+                                    type="text"
+                                    value={editName}
+                                    onChange={(e) => setEditName(e.target.value)}
+                                    maxLength={40}
+                                    className="field !py-2 !text-sm"
+                                  />
+                                </div>
+                                <div>
+                                  <label className="mb-1 block text-[11px] font-bold uppercase text-slate-400">Company Name (Auto Capital)</label>
+                                  <input
+                                    type="text"
+                                    value={editTeam}
+                                    onChange={(e) => setEditTeam(toUpperClean(e.target.value))}
+                                    maxLength={50}
+                                    className="field !py-2 !text-sm uppercase"
+                                  />
+                                </div>
+                                <div className="flex gap-2 pt-1">
+                                  <button
+                                    type="button"
+                                    onClick={() => saveWorkerEdit(p.id)}
+                                    disabled={!editName.trim() || !editTeam.trim()}
+                                    className="flex-1 rounded-xl bg-emerald-400 py-2 text-xs font-extrabold uppercase text-slate-950 disabled:opacity-40"
+                                  >
+                                    Save Changes
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setEditingPlayerId(null)}
+                                    className="rounded-xl border border-slate-600 px-3 py-2 text-xs font-bold text-slate-300"
+                                  >
+                                    Cancel
+                                  </button>
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="flex min-w-0 items-center gap-2.5">
+                                  <HeroAvatar cls={p.cls} size={44} />
+                                  <div className="min-w-0">
+                                    <div className="truncate font-bold text-slate-100">{p.name}</div>
+                                    <div className="truncate text-xs uppercase text-slate-400">{p.team} · Lv {getLevel(p.xp)}</div>
+                                    <div className="text-xs font-extrabold text-amber-400">{p.xp} Total XP</div>
+                                  </div>
+                                </div>
+                                <div className="flex shrink-0 items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => startEditingWorker(p)}
+                                    title="Edit Worker Name or Company"
+                                    className="flex items-center gap-1 rounded-xl border-2 border-sky-400/70 bg-sky-950/50 px-2.5 py-1.5 text-xs font-extrabold text-sky-300 hover:bg-sky-400 hover:text-slate-950"
+                                  >
+                                    <Icon name="edit" size={13} />
+                                    Edit
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={async () => {
+                                      await onAwardBonus(p.id, 25);
+                                      setToast({ title: "+25 Bonus XP!", text: `Awarded to ${p.name}` });
+                                    }}
+                                    className="rounded-xl border-2 border-amber-400 bg-amber-950/60 px-2.5 py-1.5 text-xs font-extrabold text-amber-300 hover:bg-amber-400 hover:text-slate-950"
+                                  >
+                                    +25 XP
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                          </li>
+                        );
+                      })}
+                  </ul>
+                )}
+
+                <SectionTitle>Admin Security & Clean Slate Controls</SectionTitle>
+                <div className="space-y-3 rounded-2xl border-2 border-slate-700 bg-slate-900 p-3">
+                  <div>
+                    <label className="block text-xs font-bold uppercase text-slate-300">Change HSE Admin PIN</label>
+                    <div className="mt-1 flex gap-2">
+                      <input
+                        type="text"
+                        value={newPin}
+                        onChange={(e) => setNewPin(e.target.value)}
+                        maxLength={8}
+                        className="field !py-2"
+                      />
+                      <button
+                        onClick={async () => {
+                          if (newPin.trim().length >= 4) {
+                            await onChangePin(newPin.trim());
+                            setToast({ title: "PIN Updated", text: "New HSE Admin PIN synced." });
+                          }
+                        }}
+                        className="shrink-0 rounded-xl bg-sky-400 px-4 text-xs font-extrabold uppercase text-slate-950"
+                      >
+                        Save PIN
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-slate-800 pt-2">
+                    <button
+                      onClick={async () => {
+                        if (confirm("Wipe all workers, locations, and reports to start fresh with zero data?")) {
+                          await onClearAllData();
+                          setToast({ title: "Data Cleared", text: "Database reset to empty state." });
+                        }
+                      }}
+                      className="text-xs font-bold text-rose-400 underline"
+                    >
+                      Clear All Workers, Locations & Reports (Empty Slate)
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
+          </main>
+
+          {/* Admin 3-Tab Bottom Navigation */}
+          <nav className="grid grid-cols-3 border-t-2 border-slate-700 bg-slate-900">
+            {[
+              ["queue", "Verify Queue", "verify", pendingCount],
+              ["logs", "Zones & CSV", "chart", 0],
+              ["roster", "Status", "trophy", 0]
+            ].map(([id, label, iconName, badge]) => (
+              <button
+                key={id}
+                onClick={() => setTab(id)}
+                className={`relative flex flex-col items-center gap-0.5 border-t-4 py-2 text-[11px] font-extrabold ${
+                  tab === id ? "border-sky-400 bg-slate-800 text-sky-300" : "border-transparent text-slate-300"
+                }`}
+              >
+                <Icon name={iconName} size={22} />
+                {label}
+                {badge > 0 && (
+                  <span className="absolute right-6 top-1 rounded-full bg-rose-600 px-1.5 text-[10px] font-extrabold text-white">
+                    {badge}
+                  </span>
+                )}
+              </button>
+            ))}
+          </nav>
+
+          {/* Admin Toast */}
+          {toast && (
+            <div className="pointer-events-none absolute inset-x-4 top-16 z-20">
+              <div
+                className={`pop rounded-2xl border-b-4 p-3 text-center shadow-2xl ${
+                  toast.bad ? "border-rose-800 bg-rose-600 text-white" : "border-sky-700 bg-sky-400 text-slate-950"
+                }`}
+              >
+                <div className="display text-xl font-extrabold uppercase">{toast.title}</div>
+                <div className="text-xs font-bold">{toast.text}</div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    function AdminQueueCard({ report, player, onApprove, onReject }) {
+      const [tier, setTier] = useState(report.tier);
+      const canFixForTier = isFixAllowed(tier);
+      const hasValidCorrectionPhoto = !!(report.fixed && report.fixPhoto);
+      const [fixed, setFixed] = useState(canFixForTier && hasValidCorrectionPhoto);
+      const [confirmReject, setConfirmReject] = useState(false);
+
+      const handleTierChange = (nextTier) => {
+        setTier(nextTier);
+        if (!isFixAllowed(nextTier)) {
+          setFixed(false);
+        } else if (hasValidCorrectionPhoto) {
+          setFixed(true);
+        }
+      };
+
+      return (
+        <li className="overflow-hidden rounded-2xl border-2 border-slate-700 bg-slate-900">
+          <ReportPhoto photo={report.photo} alt="Observation photo" className="h-44 w-full" />
+          <div className="p-3">
+            <div className="flex items-center gap-2">
+              <HeroAvatar cls={player?.cls || "captain"} size={38} />
+              <div className="min-w-0 flex-1">
+                <div className="truncate font-bold text-slate-100">{player?.name || "Worker"}</div>
+                <div className="truncate text-xs uppercase text-slate-400">
+                  {player?.team} · {timeAgo(report.createdAt)}
+                </div>
+              </div>
+              <TierBadge tier={report.claimedTier} />
+            </div>
+
+            <div className="mt-2 flex items-center gap-1.5 text-xs font-bold text-sky-300">
+              <Icon name="pin" size={14} />
+              {report.zone}
+            </div>
+            <p className="mt-1 break-words text-sm font-medium text-slate-100">{report.note}</p>
+
+            {report.fixPhoto && (
+              <div className="mt-3 rounded-xl border border-emerald-500/40 bg-emerald-950/30 p-2.5">
+                <div className="mb-1.5 text-[11px] font-bold uppercase text-emerald-300">
+                  Worker Correction Photo
+                </div>
+                <ReportPhoto photo={report.fixPhoto} alt="Correction photo" className="h-36 w-full rounded-lg border border-emerald-400/50" />
+              </div>
+            )}
+
+            <div className="mt-3 rounded-xl border border-slate-700 bg-slate-950 p-2.5">
+              <label className="block text-[11px] font-bold uppercase text-slate-400">HSE Confirmed Category</label>
+              <select value={tier} onChange={(e) => handleTierChange(e.target.value)} className="field mt-1 !py-2 !text-sm">
+                {Object.entries(CATEGORIES).map(([k, cat]) => (
+                  <option key={k} value={k}>
+                    {cat.label} (+{cat.xp} XP)
+                  </option>
+                ))}
+              </select>
+
+              {canFixForTier && (
+                <div className="mt-2">
+                  {hasValidCorrectionPhoto ? (
+                    <label className="flex cursor-pointer items-center gap-2 text-xs font-bold text-emerald-300">
+                      <input
+                        type="checkbox"
+                        checked={fixed}
+                        onChange={(e) => setFixed(e.target.checked)}
+                        className="h-4 w-4 accent-emerald-500"
+                      />
+                      <Icon name="wrench" size={14} />
+                      Confirm UA/UC Correction Bonus (+{FIX_BONUS} XP)
+                    </label>
+                  ) : (
+                    <div className="text-[11px] font-semibold text-slate-400">
+                      No correction photo attached — bonus not applicable.
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="mt-3 flex gap-2">
+              <button
+                onClick={() => onApprove(report.id, tier, canFixForTier && fixed && hasValidCorrectionPhoto)}
+                className="display flex flex-1 items-center justify-center gap-1.5 rounded-xl border-b-4 border-emerald-700 bg-emerald-400 py-2.5 text-base font-extrabold uppercase text-slate-950 active:translate-y-0.5"
+              >
+                <Icon name="check" size={18} />
+                Approve & Award {calcXP(tier, canFixForTier && fixed && hasValidCorrectionPhoto)} XP
+              </button>
+              <button
+                onClick={() => (confirmReject ? onReject(report.id) : setConfirmReject(true))}
+                className="shrink-0 rounded-xl border-2 border-rose-500 px-3 text-xs font-extrabold uppercase text-rose-300 hover:bg-rose-950"
+              >
+                {confirmReject ? "Confirm?" : "Reject"}
+              </button>
+            </div>
+          </div>
+        </li>
+      );
+    }
+
+    // =========================================================================
+    // 4. ROOT CONTROLLER (Manages Role Routing & Cloud Sync)
+    // =========================================================================
+    function App() {
+      const [state, setState] = useState(loadInitialState);
+      const [syncing, setSyncing] = useState(false);
+      const [role, setRole] = useState(() => {
+        if (window.location.search.includes("admin=1")) return "portal";
+        const saved = loadInitialState();
+        return saved.workerId ? "worker" : "portal";
+      });
+
+      // Save local cache
+      useEffect(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }, [state]);
+
+      const syncFromCloud = async () => {
+        if (!GOOGLE_SCRIPT_URL) return;
+        setSyncing(true);
+        try {
+          const remote = await apiFetchState();
+          if (remote) {
+            setState((prev) => ({
+              ...prev,
+              adminPin: remote.adminPin || prev.adminPin || DEFAULT_ADMIN_PIN,
+              zones: Array.isArray(remote.zones) ? remote.zones : prev.zones,
+              players: Array.isArray(remote.players) ? remote.players : prev.players,
+              reports: Array.isArray(remote.reports) ? remote.reports : prev.reports
+            }));
+          }
+        } catch (e) {}
+        setSyncing(false);
+      };
+
+      // Initial sync + periodic background sync every 25s
+      useEffect(() => {
+        syncFromCloud();
+        if (!GOOGLE_SCRIPT_URL) return;
+        const interval = setInterval(syncFromCloud, 25000);
+        return () => clearInterval(interval);
+      }, []);
+
+      const champs = computeChampions(state, Date.now());
+      const activeWorker = state.players.find((p) => p.id === state.workerId);
+
+      const handleWorkerLogin = async (existingId, newWorkerData) => {
+        if (existingId) {
+          setState((s) => ({ ...s, workerId: existingId }));
+        } else if (newWorkerData) {
+          const newId = uid();
+          const newPlayer = { ...newWorkerData, id: newId, xp: 0, months: {}, wear: { title: false, frame: false } };
+          setState((s) => ({
+            ...s,
+            workerId: newId,
+            players: [...s.players, newPlayer]
+          }));
+          await apiPostAction({ action: "registerPlayer", player: newPlayer });
+          await syncFromCloud();
+        }
+        setRole("worker");
+      };
+
+      const handleSubmitReport = async (reportData) => {
+        if (!activeWorker) return;
+        const allowBonus = isFixAllowed(reportData.tier) && !!reportData.fixed && !!reportData.fixPhoto;
+        const newRep = {
+          photo: reportData.photo,
+          tier: reportData.tier,
+          zone: reportData.zone,
+          note: reportData.note,
+          fixed: allowBonus,
+          fixPhoto: allowBonus ? reportData.fixPhoto : null,
+          id: uid(),
+          playerId: activeWorker.id,
+          claimedTier: reportData.tier,
+          status: "pending",
+          createdAt: Date.now(),
+          awarded: 0
+        };
+        setState((s) => ({ ...s, reports: [newRep, ...s.reports] }));
+        await apiPostAction({ action: "submitReport", report: newRep });
+        await syncFromCloud();
+      };
+
+      const handleApproveReport = async (reportId, confirmedTier, confirmedFixed) => {
+        const target = state.reports.find((r) => r.id === reportId);
+        if (!target || target.status !== "pending") return;
+        const finalFixed = !!(isFixAllowed(confirmedTier) && confirmedFixed && target.fixPhoto);
+        const awardedXP = calcXP(confirmedTier, finalFixed);
+        const mKey = monthKey(target.createdAt);
+
+        setState((s) => ({
+          ...s,
+          reports: s.reports.map((r) =>
+            r.id === reportId
+              ? {
+                  ...r,
+                  tier: confirmedTier,
+                  fixed: finalFixed,
+                  fixPhoto: finalFixed ? r.fixPhoto : null,
+                  status: "verified",
+                  awarded: awardedXP
+                }
+              : r
+          ),
+          players: s.players.map((p) =>
+            p.id === target.playerId
+              ? { ...p, xp: p.xp + awardedXP, months: { ...p.months, [mKey]: (p.months?.[mKey] || 0) + awardedXP } }
+              : p
+          )
+        }));
+
+        await apiPostAction({
+          action: "approveReport",
+          reportId,
+          tier: confirmedTier,
+          fixed: finalFixed,
+          awarded: awardedXP,
+          mKey
+        });
+        await syncFromCloud();
+      };
+
+      const handleRejectReport = async (reportId) => {
+        setState((s) => ({
+          ...s,
+          reports: s.reports.map((r) => (r.id === reportId ? { ...r, status: "rejected", awarded: 0 } : r))
+        }));
+        await apiPostAction({ action: "rejectReport", reportId });
+        await syncFromCloud();
+      };
+
+      const handleAwardBonus = async (playerId, bonusXP) => {
+        const mKey = monthKey(Date.now());
+        setState((s) => ({
+          ...s,
+          players: s.players.map((p) =>
+            p.id === playerId
+              ? { ...p, xp: p.xp + bonusXP, months: { ...p.months, [mKey]: (p.months?.[mKey] || 0) + bonusXP } }
+              : p
+          )
+        }));
+        await apiPostAction({ action: "awardBonus", playerId, bonusXP, mKey });
+        await syncFromCloud();
+      };
+
+      const handleEditPlayer = async (playerId, newName, newTeam) => {
+        setState((s) => ({
+          ...s,
+          players: s.players.map((p) =>
+            p.id === playerId ? { ...p, name: newName, team: newTeam } : p
+          )
+        }));
+        await apiPostAction({ action: "editPlayer", playerId, name: newName, team: newTeam });
+        await syncFromCloud();
+      };
+
+      const handleAddZone = async (zoneName) => {
+        setState((s) => ({
+          ...s,
+          zones: [...(s.zones || []), zoneName]
+        }));
+        await apiPostAction({ action: "addZone", zone: zoneName });
+        await syncFromCloud();
+      };
+
+      const handleRemoveZone = async (zoneName) => {
+        setState((s) => ({
+          ...s,
+          zones: (s.zones || []).filter((z) => z !== zoneName)
+        }));
+        await apiPostAction({ action: "removeZone", zone: zoneName });
+        await syncFromCloud();
+      };
+
+      const handleChangePin = async (pin) => {
+        setState((s) => ({ ...s, adminPin: pin }));
+        await apiPostAction({ action: "changePin", pin });
+        await syncFromCloud();
+      };
+
+      const handleToggleWear = async (item) => {
+        if (!activeWorker) return;
+        const nextWear = { ...activeWorker.wear, [item]: !activeWorker.wear?.[item] };
+        setState((s) => ({
+          ...s,
+          players: s.players.map((p) => (p.id === activeWorker.id ? { ...p, wear: nextWear } : p))
+        }));
+        await apiPostAction({ action: "updateWear", playerId: activeWorker.id, wear: nextWear });
+      };
+
+      const handleClearAllData = async () => {
+        const currentPin = state.adminPin || DEFAULT_ADMIN_PIN;
+        setState({
+          workerId: null,
+          adminPin: currentPin,
+          zones: [],
+          players: [],
+          reports: []
+        });
+        await apiPostAction({ action: "clearAll", pin: currentPin });
+        await syncFromCloud();
+      };
+
+      if (role === "admin") {
+        return (
+          <AdminInterface
+            state={state}
+            syncing={syncing}
+            onSyncNow={syncFromCloud}
+            onApprove={handleApproveReport}
+            onReject={handleRejectReport}
+            onAwardBonus={handleAwardBonus}
+            onEditPlayer={handleEditPlayer}
+            onAddZone={handleAddZone}
+            onRemoveZone={handleRemoveZone}
+            onChangePin={handleChangePin}
+            onClearAllData={handleClearAllData}
+            onExitAdmin={() => setRole(activeWorker ? "worker" : "portal")}
+          />
+        );
+      }
+
+      if (role === "visitor") {
+        return (
+          <VisitorInterface
+            state={state}
+            champs={champs}
+            syncing={syncing}
+            onSyncNow={syncFromCloud}
+            onExitVisitor={() => setRole(activeWorker ? "worker" : "portal")}
+          />
+        );
+      }
+
+      if (role === "worker" && activeWorker) {
+        return (
+          <WorkerInterface
+            state={state}
+            worker={activeWorker}
+            champs={champs}
+            syncing={syncing}
+            onSyncNow={syncFromCloud}
+            onSubmitReport={handleSubmitReport}
+            onToggleWear={handleToggleWear}
+            onSwitchRole={() => setRole("portal")}
+          />
+        );
+      }
+
+      return (
+        <PortalGateway
+          state={state}
+          syncing={syncing}
+          onSyncNow={syncFromCloud}
+          hasSavedWorker={!!activeWorker}
+          onWorkerLogin={handleWorkerLogin}
+          onAdminLogin={() => setRole("admin")}
+          onVisitorEnter={() => setRole("visitor")}
+          onBackToWorker={() => setRole("worker")}
+        />
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
