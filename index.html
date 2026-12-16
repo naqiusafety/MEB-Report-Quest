@@ -198,6 +198,31 @@
       });
     }
 
+    function compressAvatar(file) {
+      return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const size = 160;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          URL.revokeObjectURL(url);
+          resolve(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          reject(new Error("unreadable"));
+        };
+        img.src = url;
+      });
+    }
+
     function createEmptyState() {
       return {
         workerId: null,
@@ -280,12 +305,20 @@
     };
 
     // --- AVATAR & PHOTO COMPONENTS ---
-    function HeroAvatar({ cls, size = 56, framed = false }) {
+    function HeroAvatar({ cls, customAvatar = "", size = 56, framed = false }) {
       const G = "#0b1220";
       const c = HERO_CLASSES[cls]?.color || "#ffb200";
       return (
         <span className={`relative inline-block shrink-0 ${framed ? "frame" : ""}`} style={{ width: size, height: size }}>
           <span className="block h-full w-full" style={framed ? { transform: "scale(.76)" } : undefined}>
+            {customAvatar ? (
+              <span
+                className="block h-full w-full overflow-hidden rounded-full bg-slate-900"
+                style={{ border: `${Math.max(2, Math.round(size * 0.06))}px solid ${c}` }}
+              >
+                <img src={customAvatar} alt="Player avatar" className="h-full w-full object-cover" />
+              </span>
+            ) : cls === "bot" ? (
             {cls === "bot" ? (
               <svg viewBox="0 0 100 100" className="h-full w-full">
                 <path d="M50 2l42 18v34c0 24-18 38-42 44C26 92 8 78 8 54V20z" fill="#18243c" stroke={c} strokeWidth="5" strokeLinejoin="round" />
@@ -446,6 +479,256 @@
       );
     }
 
+    // --- SHARED LEADERBOARD + PAST ARCHIVE COMPONENT ---
+    function LeaderboardSection({ players, champs, activeWorkerId = null, accent = "amber" }) {
+      const [scope, setScope] = useState("current"); // "current" | "past"
+      const [periodType, setPeriodType] = useState("month"); // "month" | "year"
+      const [selectedPastKey, setSelectedPastKey] = useState(null);
+
+      const nowTs = Date.now();
+      const curKey = periodType === "month" ? monthKey(nowTs) : String(new Date(nowTs).getFullYear());
+      const pastList = periodType === "month" ? champs.months : champs.years;
+
+      const accentBtn =
+        accent === "purple"
+          ? "bg-purple-400 text-slate-950"
+          : accent === "sky"
+          ? "bg-sky-400 text-slate-950"
+          : "bg-amber-400 text-slate-950";
+      const accentText =
+        accent === "purple" ? "text-purple-300" : accent === "sky" ? "text-sky-300" : "text-amber-300";
+
+      const renderStandingsList = (targetKey, emptyMsg) => {
+        const ranked = players
+          .map((p) => ({ ...p, score: periodXP(p, targetKey) }))
+          .filter((p) => scope === "current" || p.score > 0)
+          .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+
+        if (ranked.length === 0) {
+          return (
+            <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">
+              {emptyMsg}
+            </p>
+          );
+        }
+
+        return (
+          <ol className="space-y-2">
+            {ranked.map((p, idx) => {
+              const isMe = activeWorkerId && p.id === activeWorkerId;
+              const rankNum = p.score > 0 ? idx + 1 : null;
+              const medalColors = ["#ffd21f", "#d5deea", "#e08a4a"];
+              const medalColor = rankNum && rankNum <= 3 ? medalColors[rankNum - 1] : undefined;
+              const pBadges = playerBadges(champs, p.id);
+              const totalBadges = pBadges.months.length + pBadges.years.length;
+              return (
+                <li
+                  key={p.id}
+                  className={`flex items-center gap-2 rounded-2xl border-2 p-2 ${
+                    isMe ? "glow border-amber-400 bg-amber-950" : "border-slate-700 bg-slate-900"
+                  }`}
+                  style={!isMe && medalColor ? { borderColor: medalColor } : undefined}
+                >
+                  <div className="flex w-9 shrink-0 flex-col items-center">
+                    {medalColor && <Icon name="medal" size={22} color={medalColor} />}
+                    <span className="display text-lg font-extrabold leading-none tabular-nums" style={{ color: medalColor }}>
+                      {rankNum ?? "–"}
+                    </span>
+                  </div>
+                  <HeroAvatar
+                    cls={p.cls}
+                    customAvatar={p.customAvatar}
+                    size={48}
+                    framed={!!(p.wear?.frame && pBadges.years.length)}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 truncate font-bold text-slate-100">
+                      <span className="truncate">{p.name}</span>
+                      {isMe && (
+                        <span className="shrink-0 rounded bg-amber-400 px-1 text-[10px] font-extrabold text-slate-950">YOU</span>
+                      )}
+                      {totalBadges > 0 && (
+                        <span
+                          title={`${totalBadges} Champion Badge${totalBadges > 1 ? "s" : ""}`}
+                          className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-amber-400/50 bg-amber-950/70 px-1.5 py-0.5 text-[10px] font-extrabold text-amber-300"
+                        >
+                          <Icon name="award" size={10} color="#ffd21f" />
+                          {totalBadges}
+                        </span>
+                      )}
+                    </div>
+                    <div className="truncate text-xs uppercase text-slate-400">
+                      {p.team} · Lv {getLevel(p.xp)}
+                    </div>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <div className={`display text-2xl font-extrabold leading-none tabular-nums ${accent !== "amber" ? accentText : ""}`}>
+                      {p.score}
+                    </div>
+                    <div className="text-[10px] font-bold text-slate-400">XP</div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        );
+      };
+
+      return (
+        <div>
+          {/* Top Scope Switcher: Current vs Past Archive */}
+          <div className="mt-2 grid grid-cols-2 gap-1 rounded-2xl border-2 border-slate-700 bg-slate-900 p-1">
+            <button
+              type="button"
+              onClick={() => {
+                setScope("current");
+                setSelectedPastKey(null);
+              }}
+              className={`display flex items-center justify-center gap-1.5 rounded-xl py-2 text-base font-extrabold uppercase ${
+                scope === "current" ? accentBtn : "text-slate-300"
+              }`}
+            >
+              <Icon name="trophy" size={16} />
+              Current Live
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setScope("past");
+                setSelectedPastKey(null);
+              }}
+              className={`display flex items-center justify-center gap-1.5 rounded-xl py-2 text-base font-extrabold uppercase ${
+                scope === "past" ? accentBtn : "text-slate-300"
+              }`}
+            >
+              <Icon name="clock" size={16} />
+              Past Leaderboard ({champs.months.length + champs.years.length})
+            </button>
+          </div>
+
+          {/* Monthly / Yearly Toggle */}
+          <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-900/70 p-1">
+            {[
+              ["month", "Monthly", "award"],
+              ["year", "Yearly", "crown"]
+            ].map(([m, label, ic]) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => {
+                  setPeriodType(m);
+                  setSelectedPastKey(null);
+                }}
+                className={`display flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-sm font-extrabold uppercase ${
+                  periodType === m ? "bg-slate-700 text-white" : "text-slate-400"
+                }`}
+              >
+                <Icon name={ic} size={15} />
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {scope === "current" ? (
+            <>
+              <SectionTitle>
+                {periodType === "month" ? formatMonth(curKey) : `Year ${curKey}`} Standings
+              </SectionTitle>
+              {renderStandingsList(curKey, "No workers registered yet.")}
+            </>
+          ) : selectedPastKey ? (
+            <>
+              <div className="mb-2 mt-4 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPastKey(null)}
+                  className="rounded-xl border-2 border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-extrabold uppercase text-slate-200 hover:border-amber-400"
+                >
+                  ← All Past {periodType === "month" ? "Months" : "Years"}
+                </button>
+                <span className={`display text-lg font-extrabold uppercase ${accentText}`}>
+                  {periodType === "month" ? formatMonth(selectedPastKey) : `Year ${selectedPastKey}`}
+                </span>
+              </div>
+              {renderStandingsList(selectedPastKey, "No XP recorded during this period.")}
+            </>
+          ) : (
+            <>
+              <SectionTitle>
+                Past {periodType === "month" ? "Monthly Champions" : "Yearly Champions"}
+              </SectionTitle>
+              <p className="mb-2.5 text-xs text-slate-400">
+                Tap any past {periodType === "month" ? "month" : "year"} winner to view the full leaderboard for that period.
+              </p>
+              {pastList.length === 0 ? (
+                <div className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-xs text-slate-300">
+                  No completed past {periodType === "month" ? "months" : "years"} yet. Once the current{" "}
+                  {periodType === "month" ? "month" : "year"} ends, the winner and full standings will appear here automatically.
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  {pastList.map((entry) => {
+                    const winners = entry.ids
+                      .map((id) => players.find((p) => p.id === id))
+                      .filter(Boolean);
+                    const periodLabel = periodType === "month" ? formatMonth(entry.key) : `Year ${entry.key}`;
+                    return (
+                      <button
+                        key={entry.key}
+                        type="button"
+                        onClick={() => setSelectedPastKey(entry.key)}
+                        className="flex w-full items-center justify-between gap-3 rounded-2xl border-2 border-amber-400/50 bg-slate-900 p-3 text-left transition hover:border-amber-400 active:scale-[.99]"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          {winners[0] ? (
+                            <HeroAvatar
+                              cls={winners[0].cls}
+                              customAvatar={winners[0].customAvatar}
+                              size={50}
+                              framed={periodType === "year"}
+                            />
+                          ) : (
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-800">
+                              <Icon name={periodType === "year" ? "crown" : "award"} size={24} color="#ffd21f" />
+                            </div>
+                          )}
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="rounded bg-amber-400 px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-slate-950">
+                                {periodLabel} Winner
+                              </span>
+                              {entry.waiting > 0 && (
+                                <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">
+                                  {entry.waiting} pending
+                                </span>
+                              )}
+                            </div>
+                            <div className="mt-1 truncate font-extrabold text-slate-100">
+                              {winners.length > 0
+                                ? winners.map((w) => w.name).join(" & ")
+                                : "No XP Recorded"}
+                            </div>
+                            <div className="truncate text-xs uppercase text-slate-400">
+                              {winners.length > 0
+                                ? `${winners[0].team} · ${entry.xp} XP`
+                                : "Tap to view archive"}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="shrink-0 text-right">
+                          <span className="block text-xs font-extrabold uppercase text-amber-300">View →</span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      );
+    }
+
     // =========================================================================
     // 1. PORTAL GATEWAY (Worker Onboarding vs HSE Admin Login)
     // =========================================================================
@@ -454,6 +737,8 @@
       const [name, setName] = useState("");
       const [team, setTeam] = useState("");
       const [cls, setCls] = useState("captain");
+      const [customAvatar, setCustomAvatar] = useState("");
+      const [avatarErr, setAvatarErr] = useState("");
       const [pin, setPin] = useState("");
       const [pinError, setPinError] = useState("");
       const [busy, setBusy] = useState(false);
@@ -469,9 +754,9 @@
           (p) => p.name.trim().toLowerCase() === cleanName.toLowerCase() && p.team.trim().toUpperCase() === cleanTeam
         );
         if (existing) {
-          await onWorkerLogin(existing.id, null);
+          await onWorkerLogin(existing.id, null, customAvatar || null);
         } else {
-          await onWorkerLogin(null, { name: cleanName, team: cleanTeam, cls });
+          await onWorkerLogin(null, { name: cleanName, team: cleanTeam, cls, customAvatar: customAvatar || "" });
         }
         setBusy(false);
       };
@@ -590,6 +875,49 @@
                 </div>
               </div>
 
+              <SectionTitle>Custom Face Icon (Optional)</SectionTitle>
+              <div className="flex items-center gap-3 rounded-2xl border-2 border-slate-700 bg-slate-900 p-3">
+                <HeroAvatar cls={cls} customAvatar={customAvatar} size={60} />
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-bold text-slate-200">
+                    {customAvatar ? "Custom face photo selected" : "Use your own face photo instead of hero icon"}
+                  </div>
+                  <div className="mt-1.5 flex flex-wrap gap-2">
+                    <label className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-amber-400 bg-amber-950/60 px-2.5 py-1.5 text-xs font-extrabold text-amber-300">
+                      <Icon name="camera" size={14} />
+                      {customAvatar ? "Change Photo" : "Upload / Snap Face"}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          e.target.value = "";
+                          if (!file) return;
+                          try {
+                            const dataUrl = await compressAvatar(file);
+                            setCustomAvatar(dataUrl);
+                            setAvatarErr("");
+                          } catch {
+                            setAvatarErr("Could not read photo.");
+                          }
+                        }}
+                        className="sr-only"
+                      />
+                    </label>
+                    {customAvatar && (
+                      <button
+                        type="button"
+                        onClick={() => setCustomAvatar("")}
+                        className="rounded-xl border border-slate-600 px-2.5 py-1.5 text-xs font-bold text-slate-300"
+                      >
+                        Use Hero Icon
+                      </button>
+                    )}
+                  </div>
+                  {avatarErr && <p className="mt-1 text-[11px] font-bold text-rose-400">{avatarErr}</p>}
+                </div>
+              </div>
+
               <SectionTitle>Choose Your Safety Hero Class</SectionTitle>
               <div className="space-y-2">
                 {Object.entries(HERO_CLASSES).map(([key, info]) => (
@@ -697,7 +1025,7 @@
     // =========================================================================
     // 2. WORKER INTERFACE (3 Tabs: My Hero, Report Quest, Leaderboard)
     // =========================================================================
-    function WorkerInterface({ state, worker, champs, syncing, onSyncNow, onSubmitReport, onToggleWear, onSwitchRole }) {
+    function WorkerInterface({ state, worker, champs, syncing, onSyncNow, onSubmitReport, onToggleWear, onUpdateAvatar, onSwitchRole }) {
       const [tab, setTab] = useState("hero");
       const [boardMode, setBoardMode] = useState("month");
       const [toast, setToast] = useState(null);
@@ -826,7 +1154,7 @@
               )}
               <div className="flex items-center gap-2 rounded-full border-2 border-slate-700 bg-slate-900 py-0.5 pl-3 pr-1 text-sm font-bold">
                 <span className="tabular-nums text-emerald-300">{worker.xp} XP</span>
-                <HeroAvatar cls={worker.cls} size={30} framed={!!(worker.wear?.frame && hasYearlyBadge)} />
+                <HeroAvatar cls={worker.cls} customAvatar={worker.customAvatar} size={30} framed={!!(worker.wear?.frame && hasYearlyBadge)} />
               </div>
               <button
                 onClick={onSwitchRole}
@@ -844,8 +1172,33 @@
               <>
                 <section className="rounded-2xl border-2 bg-slate-900 p-4" style={{ borderColor: heroInfo.color }}>
                   <div className="flex items-center gap-3">
-                    <div className="bob">
-                      <HeroAvatar cls={worker.cls} size={96} framed={!!(worker.wear?.frame && hasYearlyBadge)} />
+                    <div className="relative shrink-0">
+                      <div className="bob">
+                        <HeroAvatar cls={worker.cls} customAvatar={worker.customAvatar} size={96} framed={!!(worker.wear?.frame && hasYearlyBadge)} />
+                      </div>
+                      <label
+                        title="Change profile photo"
+                        className="absolute -bottom-1 -right-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-slate-950 bg-amber-400 text-slate-950 shadow-lg active:scale-95"
+                      >
+                        <Icon name="camera" size={15} />
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            e.target.value = "";
+                            if (!file) return;
+                            try {
+                              const dataUrl = await compressAvatar(file);
+                              await onUpdateAvatar(dataUrl);
+                              setToast({ title: "Avatar Updated!", text: "Your profile photo is now live." });
+                            } catch {
+                              setToast({ title: "Photo Error", text: "Could not read image." });
+                            }
+                          }}
+                          className="sr-only"
+                        />
+                      </label>
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="display break-words text-3xl font-extrabold leading-none">{worker.name}</div>
@@ -860,6 +1213,41 @@
                       <div className="mt-0.5 flex items-center gap-1 text-xs font-semibold uppercase text-slate-300">
                         <Icon name="users" size={13} />
                         <span className="truncate">{worker.team}</span>
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-2 py-1 text-[11px] font-bold text-slate-200 hover:border-amber-400">
+                          <Icon name="camera" size={12} />
+                          {worker.customAvatar ? "Change Face Photo" : "Use My Face Photo"}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              e.target.value = "";
+                              if (!file) return;
+                              try {
+                                const dataUrl = await compressAvatar(file);
+                                await onUpdateAvatar(dataUrl);
+                                setToast({ title: "Avatar Updated!", text: "Your profile photo is now live." });
+                              } catch {
+                                setToast({ title: "Photo Error", text: "Could not read image." });
+                              }
+                            }}
+                            className="sr-only"
+                          />
+                        </label>
+                        {worker.customAvatar && (
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await onUpdateAvatar("");
+                              setToast({ title: "Hero Icon Restored", text: `Switched back to ${heroInfo.name}.` });
+                            }}
+                            className="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-[11px] font-bold text-slate-400 hover:text-slate-200"
+                          >
+                            Reset Icon
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -901,30 +1289,55 @@
                   Submit New Safety Report
                 </button>
 
-                {/* Badges */}
-                <SectionTitle>Achievement Badges</SectionTitle>
-                {badges.months.length + badges.years.length === 0 ? (
-                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-3 text-xs text-slate-300">
-                    Top the Monthly Leaderboard to earn a Monthly Champion badge, or top the Yearly Leaderboard for a gold frame and title.
-                  </p>
-                ) : (
-                  <div className="flex flex-wrap gap-2">
-                    {badges.years.map((y) => (
-                      <div key={y} className="glow flex flex-col items-center rounded-2xl border-2 border-amber-300 bg-amber-950 p-2 text-center">
-                        <Icon name="crown" size={26} color="#ffd21f" />
-                        <span className="mt-1 text-[10px] font-extrabold uppercase">Yearly Champ</span>
-                        <span className="text-[10px] text-slate-300">{y}</span>
+                {/* Collectible Champion Badges */}
+                <SectionTitle
+                  right={
+                    <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300">
+                      {badges.months.length + badges.years.length} Earned
+                    </span>
+                  }
+                >
+                  Collectible Champion Badges
+                </SectionTitle>
+                <div className="grid grid-cols-3 gap-2">
+                  {badges.years.map((y) => (
+                    <div key={`y-${y}`} className="glow flex flex-col items-center rounded-2xl border-2 border-amber-300 bg-gradient-to-b from-amber-900/80 to-slate-900 p-2.5 text-center">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-amber-300 bg-amber-950">
+                        <Icon name="crown" size={24} color="#ffd21f" />
                       </div>
-                    ))}
-                    {badges.months.map((m) => (
-                      <div key={m} className="flex flex-col items-center rounded-2xl border-2 border-sky-400 bg-slate-900 p-2 text-center">
-                        <Icon name="award" size={26} color="#38a8ff" />
-                        <span className="mt-1 text-[10px] font-extrabold uppercase">Monthly Champ</span>
-                        <span className="text-[10px] text-slate-300">{formatMonth(m)}</span>
+                      <span className="mt-1.5 text-[10px] font-extrabold uppercase leading-tight text-amber-300">Yearly Champ</span>
+                      <span className="mt-0.5 text-[11px] font-bold text-white">{y}</span>
+                    </div>
+                  ))}
+                  {badges.months.map((m) => (
+                    <div key={`m-${m}`} className="flex flex-col items-center rounded-2xl border-2 border-sky-400 bg-gradient-to-b from-sky-950/80 to-slate-900 p-2.5 text-center">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-sky-400 bg-slate-950">
+                        <Icon name="award" size={24} color="#38a8ff" />
                       </div>
-                    ))}
-                  </div>
-                )}
+                      <span className="mt-1.5 text-[10px] font-extrabold uppercase leading-tight text-sky-300">{formatMonth(m)}</span>
+                      <span className="mt-0.5 text-[10px] font-bold text-slate-200">Champion</span>
+                    </div>
+                  ))}
+                  {/* Locked target slots so players see collectible goals */}
+                  {badges.months.length === 0 && (
+                    <div className="flex flex-col items-center rounded-2xl border-2 border-dashed border-slate-700 bg-slate-900/50 p-2.5 text-center opacity-70">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-950">
+                        <Icon name="award" size={22} color="#64748b" />
+                      </div>
+                      <span className="mt-1.5 text-[10px] font-extrabold uppercase leading-tight text-slate-400">Monthly Champ</span>
+                      <span className="mt-0.5 text-[10px] text-slate-500">Rank #1 Month</span>
+                    </div>
+                  )}
+                  {badges.years.length === 0 && (
+                    <div className="flex flex-col items-center rounded-2xl border-2 border-dashed border-slate-700 bg-slate-900/50 p-2.5 text-center opacity-70">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-950">
+                        <Icon name="crown" size={22} color="#64748b" />
+                      </div>
+                      <span className="mt-1.5 text-[10px] font-extrabold uppercase leading-tight text-slate-400">Yearly Champ</span>
+                      <span className="mt-0.5 text-[10px] text-slate-500">Rank #1 Year</span>
+                    </div>
+                  )}
+                </div>
 
                 {hasYearlyBadge && (
                   <div className="mt-2 grid grid-cols-2 gap-2">
@@ -1160,67 +1573,7 @@
             )}
 
             {tab === "board" && (
-              <>
-                <div className="mt-2 grid grid-cols-2 gap-1 rounded-2xl border-2 border-slate-700 bg-slate-900 p-1">
-                  {[["month", "Monthly", "award"], ["year", "Yearly", "crown"]].map(([m, label, ic]) => (
-                    <button
-                      key={m}
-                      onClick={() => setBoardMode(m)}
-                      className={`display flex items-center justify-center gap-1.5 rounded-xl py-2 text-lg font-extrabold uppercase ${
-                        boardMode === m ? "bg-amber-400 text-slate-950" : "text-slate-300"
-                      }`}
-                    >
-                      <Icon name={ic} size={18} />
-                      {label}
-                    </button>
-                  ))}
-                </div>
-
-                <SectionTitle>{boardMode === "month" ? formatMonth(curKey) : `Year ${curKey}`} Standings</SectionTitle>
-                {rankedPlayers.length === 0 ? (
-                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">
-                    No workers registered yet.
-                  </p>
-                ) : (
-                  <ol className="space-y-2">
-                    {rankedPlayers.map((p, idx) => {
-                      const isMe = p.id === worker.id;
-                      const rankNum = p.score > 0 ? idx + 1 : null;
-                      const medalColors = ["#ffd21f", "#d5deea", "#e08a4a"];
-                      const medalColor = rankNum && rankNum <= 3 ? medalColors[rankNum - 1] : undefined;
-                      const pBadges = playerBadges(champs, p.id);
-                      return (
-                        <li
-                          key={p.id}
-                          className={`flex items-center gap-2 rounded-2xl border-2 p-2 ${
-                            isMe ? "glow border-amber-400 bg-amber-950" : "border-slate-700 bg-slate-900"
-                          }`}
-                          style={!isMe && medalColor ? { borderColor: medalColor } : undefined}
-                        >
-                          <div className="flex w-9 shrink-0 flex-col items-center">
-                            {medalColor && <Icon name="medal" size={22} color={medalColor} />}
-                            <span className="display text-lg font-extrabold leading-none tabular-nums" style={{ color: medalColor }}>
-                              {rankNum ?? "–"}
-                            </span>
-                          </div>
-                          <HeroAvatar cls={p.cls} size={48} framed={!!(p.wear?.frame && pBadges.years.length)} />
-                          <div className="min-w-0 flex-1">
-                            <div className="truncate font-bold">
-                              {p.name}
-                              {isMe && <span className="ml-1 rounded bg-amber-400 px-1 text-[10px] font-extrabold text-slate-950">YOU</span>}
-                            </div>
-                            <div className="truncate text-xs uppercase text-slate-400">{p.team} · Lv {getLevel(p.xp)}</div>
-                          </div>
-                          <div className="shrink-0 text-right">
-                            <div className="display text-2xl font-extrabold leading-none tabular-nums">{p.score}</div>
-                            <div className="text-[10px] font-bold text-slate-400">XP</div>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                )}
-              </>
+              <LeaderboardSection players={state.players} champs={champs} activeWorkerId={worker.id} accent="amber" />
             )}
           </main>
 
@@ -1326,62 +1679,7 @@
             </div>
 
             {view === "board" ? (
-              <>
-                <div className="mt-3 grid grid-cols-2 gap-1 rounded-2xl border-2 border-slate-700 bg-slate-900 p-1">
-                  {[["month", "Monthly", "award"], ["year", "Yearly", "crown"]].map(([m, label, ic]) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => setBoardMode(m)}
-                      className={`display flex items-center justify-center gap-1.5 rounded-xl py-2 text-lg font-extrabold uppercase ${
-                        boardMode === m ? "bg-purple-400 text-slate-950" : "text-slate-300"
-                      }`}
-                    >
-                      <Icon name={ic} size={18} />
-                      {label}
-                    </button>
-                  ))}
-                </div>
-
-                <SectionTitle>{boardMode === "month" ? formatMonth(curKey) : `Year ${curKey}`} Standings</SectionTitle>
-                {rankedPlayers.length === 0 ? (
-                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-sm text-slate-300">
-                    No workers registered yet.
-                  </p>
-                ) : (
-                  <ol className="space-y-2">
-                    {rankedPlayers.map((p, idx) => {
-                      const rankNum = p.score > 0 ? idx + 1 : null;
-                      const medalColors = ["#ffd21f", "#d5deea", "#e08a4a"];
-                      const medalColor = rankNum && rankNum <= 3 ? medalColors[rankNum - 1] : undefined;
-                      const pBadges = playerBadges(champs, p.id);
-                      return (
-                        <li
-                          key={p.id}
-                          className="flex items-center gap-2 rounded-2xl border-2 border-slate-700 bg-slate-900 p-2"
-                          style={medalColor ? { borderColor: medalColor } : undefined}
-                        >
-                          <div className="flex w-9 shrink-0 flex-col items-center">
-                            {medalColor && <Icon name="medal" size={22} color={medalColor} />}
-                            <span className="display text-lg font-extrabold leading-none tabular-nums" style={{ color: medalColor }}>
-                              {rankNum ?? "–"}
-                            </span>
-                          </div>
-                          <HeroAvatar cls={p.cls} size={48} framed={!!(p.wear?.frame && pBadges.years.length)} />
-                          <div className="min-w-0 flex-1">
-                            <div className="truncate font-bold text-slate-100">{p.name}</div>
-                            <div className="truncate text-xs uppercase text-slate-400">{p.team} · Lv {getLevel(p.xp)}</div>
-                          </div>
-                          <div className="shrink-0 text-right">
-                            <div className="display text-2xl font-extrabold leading-none tabular-nums text-purple-300">{p.score}</div>
-                            <div className="text-[10px] font-bold text-slate-400">XP</div>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                )}
-              </>
+              <LeaderboardSection players={state.players} champs={champs} accent="purple" />
             ) : (
               <>
                 <SectionTitle>Site Zone Breakdown</SectionTitle>
@@ -1827,63 +2125,8 @@
 
             {tab === "roster" && (
               <>
-                <SectionTitle
-                  right={
-                    <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-700 bg-slate-900 p-0.5">
-                      {[["month", "Monthly"], ["year", "Yearly"]].map(([m, label]) => (
-                        <button
-                          key={m}
-                          type="button"
-                          onClick={() => setAdminBoardMode(m)}
-                          className={`rounded-lg px-2.5 py-1 text-[11px] font-extrabold uppercase ${
-                            adminBoardMode === m ? "bg-sky-400 text-slate-950" : "text-slate-300"
-                          }`}
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                  }
-                >
-                  Leaderboard · {adminBoardMode === "month" ? formatMonth(adminCurKey) : `Year ${adminCurKey}`}
-                </SectionTitle>
-                {adminRankedPlayers.length === 0 ? (
-                  <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-xs text-slate-400">
-                    No workers registered yet.
-                  </p>
-                ) : (
-                  <ol className="space-y-2">
-                    {adminRankedPlayers.map((p, idx) => {
-                      const rankNum = p.score > 0 ? idx + 1 : null;
-                      const medalColors = ["#ffd21f", "#d5deea", "#e08a4a"];
-                      const medalColor = rankNum && rankNum <= 3 ? medalColors[rankNum - 1] : undefined;
-                      const pBadges = playerBadges(adminChamps, p.id);
-                      return (
-                        <li
-                          key={p.id}
-                          className="flex items-center gap-2 rounded-2xl border-2 border-slate-700 bg-slate-900 p-2"
-                          style={medalColor ? { borderColor: medalColor } : undefined}
-                        >
-                          <div className="flex w-8 shrink-0 flex-col items-center">
-                            {medalColor && <Icon name="medal" size={20} color={medalColor} />}
-                            <span className="display text-base font-extrabold leading-none tabular-nums" style={{ color: medalColor }}>
-                              {rankNum ?? "–"}
-                            </span>
-                          </div>
-                          <HeroAvatar cls={p.cls} size={42} framed={!!(p.wear?.frame && pBadges.years.length)} />
-                          <div className="min-w-0 flex-1">
-                            <div className="truncate font-bold text-slate-100">{p.name}</div>
-                            <div className="truncate text-xs uppercase text-slate-400">{p.team} · Lv {getLevel(p.xp)}</div>
-                          </div>
-                          <div className="shrink-0 text-right">
-                            <div className="display text-xl font-extrabold leading-none tabular-nums text-sky-300">{p.score}</div>
-                            <div className="text-[10px] font-bold text-slate-400">XP</div>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                )}
+                <SectionTitle>Leaderboard & Past Champions Archive</SectionTitle>
+                <LeaderboardSection players={state.players} champs={adminChamps} accent="sky" />
 
                 <SectionTitle>Registered Workers (Edit, Remove & Bonus XP)</SectionTitle>
                 <p className="mb-3 text-xs text-slate-400">
@@ -1945,7 +2188,7 @@
                             ) : (
                               <div className="flex items-center justify-between gap-2">
                                 <div className="flex min-w-0 items-center gap-2.5">
-                                  <HeroAvatar cls={p.cls} size={44} />
+                                  <HeroAvatar cls={p.cls} customAvatar={p.customAvatar} size={44} />
                                   <div className="min-w-0">
                                     <div className="truncate font-bold text-slate-100">{p.name}</div>
                                     <div className="truncate text-xs uppercase text-slate-400">{p.team} · Lv {getLevel(p.xp)}</div>
@@ -2112,7 +2355,7 @@
           <ReportPhoto photo={report.photo} alt="Observation photo" className="h-44 w-full" />
           <div className="p-3">
             <div className="flex items-center gap-2">
-              <HeroAvatar cls={player?.cls || "captain"} size={38} />
+              <HeroAvatar cls={player?.cls || "captain"} customAvatar={player?.customAvatar} size={38} />
               <div className="min-w-0 flex-1">
                 <div className="truncate font-bold text-slate-100">{player?.name || "Worker"}</div>
                 <div className="truncate text-xs uppercase text-slate-400">
@@ -2237,12 +2480,29 @@
       const champs = computeChampions(state, Date.now());
       const activeWorker = state.players.find((p) => p.id === state.workerId);
 
-      const handleWorkerLogin = async (existingId, newWorkerData) => {
+      const handleWorkerLogin = async (existingId, newWorkerData, updatedAvatar = null) => {
         if (existingId) {
-          setState((s) => ({ ...s, workerId: existingId }));
+          setState((s) => ({
+            ...s,
+            workerId: existingId,
+            players: updatedAvatar
+              ? s.players.map((p) => (p.id === existingId ? { ...p, customAvatar: updatedAvatar } : p))
+              : s.players
+          }));
+          if (updatedAvatar) {
+            await apiPostAction({ action: "updateAvatar", playerId: existingId, customAvatar: updatedAvatar });
+            await syncFromCloud();
+          }
         } else if (newWorkerData) {
           const newId = uid();
-          const newPlayer = { ...newWorkerData, id: newId, xp: 0, months: {}, wear: { title: false, frame: false } };
+          const newPlayer = {
+            customAvatar: "",
+            ...newWorkerData,
+            id: newId,
+            xp: 0,
+            months: {},
+            wear: { title: false, frame: false }
+          };
           setState((s) => ({
             ...s,
             workerId: newId,
@@ -2394,6 +2654,16 @@
         await apiPostAction({ action: "updateWear", playerId: activeWorker.id, wear: nextWear });
       };
 
+      const handleUpdateAvatar = async (customAvatar) => {
+        if (!activeWorker) return;
+        setState((s) => ({
+          ...s,
+          players: s.players.map((p) => (p.id === activeWorker.id ? { ...p, customAvatar } : p))
+        }));
+        await apiPostAction({ action: "updateAvatar", playerId: activeWorker.id, customAvatar });
+        await syncFromCloud();
+      };
+
       const handleClearAllData = async () => {
         const currentPin = state.adminPin || DEFAULT_ADMIN_PIN;
         setState({
@@ -2449,6 +2719,7 @@
             onSyncNow={syncFromCloud}
             onSubmitReport={handleSubmitReport}
             onToggleWear={handleToggleWear}
+            onUpdateAvatar={handleUpdateAvatar}
             onSwitchRole={() => setRole("portal")}
           />
         );
