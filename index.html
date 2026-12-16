@@ -108,8 +108,8 @@
 
     const CATEGORIES = {
       good: { label: "Good Observation", short: "Good", xp: 10, eg: "Safe behaviour or clean area", color: "#22d38a", allowFix: false },
-      minor: { label: "UA / UC", short: "UA/UC", xp: 30, eg: "Unsafe Act or Unsafe Condition", color: "#38a8ff", allowFix: true },
-      moderate: { label: "Personnel Safety", short: "Personnel", xp: 60, eg: "High-risk human or life-saving issue", color: "#ffb200", allowFix: false }
+      minor: { label: "Unsafe Condition", short: "Unsafe Condition", xp: 30, eg: "Unsafe Condition", color: "#38a8ff", allowFix: true },
+      moderate: { label: "UNSAFE ACT", short: "Unsafe Act", xp: 60, eg: "High-risk human or life-saving issue", color: "#ffb200", allowFix: false }
     };
 
     const FIX_BONUS = 20;
@@ -269,7 +269,8 @@
         logout: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" x2="9" y1="12" y2="12" /></>,
         edit: <><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /><path d="m15 5 4 4" /></>,
         plus: <><path d="M5 12h14" /><path d="M12 5v14" /></>,
-        refresh: <><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" /></>
+        refresh: <><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" /></>,
+        trash: <><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></>
       };
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -1088,7 +1089,7 @@
                         className="mt-0.5 h-6 w-6 shrink-0 accent-emerald-500"
                       />
                       <span className="text-sm font-bold">
-                        I corrected/secured this UA/UC on the spot (+{FIX_BONUS} Bonus XP)
+                        I corrected/secured this Unsafe Condition on the spot (+{FIX_BONUS} Bonus XP)
                         <span className="mt-0.5 block text-xs font-medium text-emerald-300">
                           Photo of the completed correction is required.
                         </span>
@@ -1441,6 +1442,7 @@
       onReject,
       onAwardBonus,
       onEditPlayer,
+      onRemovePlayer,
       onAddZone,
       onRemoveZone,
       onChangePin,
@@ -1457,6 +1459,7 @@
       const [editingPlayerId, setEditingPlayerId] = useState(null);
       const [editName, setEditName] = useState("");
       const [editTeam, setEditTeam] = useState("");
+      const [confirmRemovePlayerId, setConfirmRemovePlayerId] = useState(null);
 
       useEffect(() => {
         if (!toast) return;
@@ -1523,7 +1526,7 @@
           "Zone",
           "Claimed Category",
           "Verified Category",
-          "UA/UC Correction Bonus",
+          "Unsafe Condition Correction Bonus",
           "Has Correction Photo",
           "Status",
           "Awarded XP",
@@ -1882,9 +1885,9 @@
                   </ol>
                 )}
 
-                <SectionTitle>Registered Workers (Edit Name/Company & Bonus XP)</SectionTitle>
+                <SectionTitle>Registered Workers (Edit, Remove & Bonus XP)</SectionTitle>
                 <p className="mb-3 text-xs text-slate-400">
-                  Tap <strong>Edit</strong> to fix worker name or company spelling mistakes, or award +25 Bonus XP.
+                  Tap <strong>Edit</strong> to fix worker name or company, <strong>Remove</strong> to delete a worker, or award +25 Bonus XP.
                 </p>
                 {state.players.length === 0 ? (
                   <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-xs text-slate-400">
@@ -1968,6 +1971,30 @@
                                     className="rounded-xl border-2 border-amber-400 bg-amber-950/60 px-2.5 py-1.5 text-xs font-extrabold text-amber-300 hover:bg-amber-400 hover:text-slate-950"
                                   >
                                     +25 XP
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={async () => {
+                                      if (confirmRemovePlayerId === p.id) {
+                                        setConfirmRemovePlayerId(null);
+                                        await onRemovePlayer(p.id);
+                                        setToast({ title: "Worker Removed", text: `${p.name} removed from roster.`, bad: true });
+                                      } else {
+                                        setConfirmRemovePlayerId(p.id);
+                                      }
+                                    }}
+                                    onBlur={() => {
+                                      if (confirmRemovePlayerId === p.id) setConfirmRemovePlayerId(null);
+                                    }}
+                                    title="Remove Worker"
+                                    className={`flex items-center gap-1 rounded-xl border-2 px-2.5 py-1.5 text-xs font-extrabold transition ${
+                                      confirmRemovePlayerId === p.id
+                                        ? "border-rose-400 bg-rose-600 text-white"
+                                        : "border-rose-500/70 bg-rose-950/50 text-rose-300 hover:bg-rose-600 hover:text-white"
+                                    }`}
+                                  >
+                                    <Icon name="trash" size={13} />
+                                    {confirmRemovePlayerId === p.id ? "Confirm?" : "Remove"}
                                   </button>
                                 </div>
                               </div>
@@ -2131,7 +2158,7 @@
                         className="h-4 w-4 accent-emerald-500"
                       />
                       <Icon name="wrench" size={14} />
-                      Confirm UA/UC Correction Bonus (+{FIX_BONUS} XP)
+                      Confirm Unsafe Condition Correction Bonus (+{FIX_BONUS} XP)
                     </label>
                   ) : (
                     <div className="text-[11px] font-semibold text-slate-400">
@@ -2322,6 +2349,17 @@
         await syncFromCloud();
       };
 
+      const handleRemovePlayer = async (playerId) => {
+        setState((s) => ({
+          ...s,
+          workerId: s.workerId === playerId ? null : s.workerId,
+          players: s.players.filter((p) => p.id !== playerId),
+          reports: s.reports.filter((r) => r.playerId !== playerId)
+        }));
+        await apiPostAction({ action: "removePlayer", playerId });
+        await syncFromCloud();
+      };
+
       const handleAddZone = async (zoneName) => {
         setState((s) => ({
           ...s,
@@ -2379,6 +2417,7 @@
             onReject={handleRejectReport}
             onAwardBonus={handleAwardBonus}
             onEditPlayer={handleEditPlayer}
+            onRemovePlayer={handleRemovePlayer}
             onAddZone={handleAddZone}
             onRemoveZone={handleRemoveZone}
             onChangePin={handleChangePin}
