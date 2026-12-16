@@ -67,6 +67,23 @@
 </head>
 <body>
   <div id="root"></div>
+  <div id="rq-err" style="display:none;margin:16px;padding:16px;border:2px solid #f43f5e;border-radius:12px;background:#1e0b14;color:#fecdd3;font-family:monospace;font-size:13px;white-space:pre-wrap;"></div>
+  <script>
+    window.addEventListener("error", function(e) {
+      var el = document.getElementById("rq-err");
+      if (el) {
+        el.style.display = "block";
+        el.textContent += (el.textContent ? "\n---\n" : "") + "Error: " + (e.message || e.type) + (e.filename ? " (" + e.filename + ":" + e.lineno + ")" : "");
+      }
+    });
+    window.addEventListener("unhandledrejection", function(e) {
+      var el = document.getElementById("rq-err");
+      if (el) {
+        el.style.display = "block";
+        el.textContent += (el.textContent ? "\n---\n" : "") + "Promise Error: " + (e.reason && e.reason.message ? e.reason.message : String(e.reason));
+      }
+    });
+  </script>
 
   <script type="text/babel">
     const { useState, useEffect, useRef } = React;
@@ -735,6 +752,8 @@
       const [tab, setTab] = useState("worker");
       const [name, setName] = useState("");
       const [team, setTeam] = useState("");
+      const [workerPin, setWorkerPin] = useState("");
+      const [workerErr, setWorkerErr] = useState("");
       const [cls, setCls] = useState("captain");
       const [customAvatar, setCustomAvatar] = useState("");
       const [avatarErr, setAvatarErr] = useState("");
@@ -746,16 +765,25 @@
         e.preventDefault();
         const cleanName = name.trim();
         const cleanTeam = toUpperClean(team.trim());
-        if (!cleanName || !cleanTeam || busy) return;
-
+        const cleanPin = workerPin.replace(/\D/g, "").slice(0, 4);
+        if (!cleanName || !cleanTeam || cleanPin.length !== 4 || busy) {
+          if (cleanPin.length !== 4) setWorkerErr("Please enter a 4-digit number password.");
+          return;
+        }
+        setWorkerErr("");
         setBusy(true);
-        const existing = state.players.find(
+
+        const sameNameTeam = state.players.filter(
           (p) => p.name.trim().toLowerCase() === cleanName.toLowerCase() && p.team.trim().toUpperCase() === cleanTeam
         );
-        if (existing) {
-          await onWorkerLogin(existing.id, null, customAvatar || null);
+        // Match existing worker with same Name + Company + PIN (or legacy account with no PIN yet)
+        const matched = sameNameTeam.find((p) => !p.pin || String(p.pin) === cleanPin);
+
+        if (matched) {
+          await onWorkerLogin(matched.id, null, customAvatar || null, !matched.pin ? cleanPin : null);
         } else {
-          await onWorkerLogin(null, { name: cleanName, team: cleanTeam, cls, customAvatar: customAvatar || "" });
+          // Either brand new worker OR duplicate Name + Company with a different 4-digit PIN
+          await onWorkerLogin(null, { name: cleanName, team: cleanTeam, pin: cleanPin, cls, customAvatar: customAvatar || "" });
         }
         setBusy(false);
       };
@@ -846,12 +874,12 @@
             <form onSubmit={handleWorkerSubmit} className="mt-2">
               <SectionTitle>Worker Registration / Sign In</SectionTitle>
               <p className="mb-3 text-xs text-slate-400">
-                Enter your full name and company name (auto-capitalized). Returning workers with the same name & company automatically resume their XP.
+                Enter your full name, company name, and a <strong>4-digit number password</strong>. Use the same 3 details next time to resume your XP (if you forget, ask HSE Admin).
               </p>
 
               <div className="space-y-3">
                 <div>
-                  <label className="mb-1 block text-xs font-bold uppercase text-slate-300">Full Name</label>
+                  <label className="mb-1 block text-xs font-bold uppercase text-slate-300">1. Full Name</label>
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -862,7 +890,7 @@
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-bold uppercase text-slate-300">Company / Subcontractor Name</label>
+                  <label className="mb-1 block text-xs font-bold uppercase text-slate-300">2. Company / Subcontractor Name</label>
                   <input
                     value={team}
                     onChange={(e) => setTeam(toUpperClean(e.target.value))}
@@ -872,6 +900,24 @@
                     required
                   />
                 </div>
+                <div>
+                  <label className="mb-1 block text-xs font-bold uppercase text-slate-300">3. 4-Digit Password (Numbers Only)</label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]{4}"
+                    value={workerPin}
+                    onChange={(e) => {
+                      setWorkerPin(e.target.value.replace(/\D/g, "").slice(0, 4));
+                      setWorkerErr("");
+                    }}
+                    maxLength={4}
+                    placeholder="e.g. 1234"
+                    className="field text-center text-xl tracking-[0.35em]"
+                    required
+                  />
+                </div>
+                {workerErr && <p className="text-xs font-bold text-rose-400">{workerErr}</p>}
               </div>
 
               <SectionTitle>Custom Face Icon (Optional)</SectionTitle>
@@ -941,7 +987,7 @@
 
               <button
                 type="submit"
-                disabled={!name.trim() || !team.trim() || busy}
+                disabled={!name.trim() || !team.trim() || workerPin.length !== 4 || busy}
                 className="display mt-5 flex w-full items-center justify-center gap-2 rounded-2xl border-b-4 border-amber-700 bg-amber-400 px-4 py-3.5 text-xl font-extrabold uppercase tracking-wide text-slate-950 transition active:translate-y-0.5 disabled:opacity-40"
               >
                 {busy ? "Connecting..." : "Enter Site Quest"}
@@ -1756,6 +1802,7 @@
       const [editingPlayerId, setEditingPlayerId] = useState(null);
       const [editName, setEditName] = useState("");
       const [editTeam, setEditTeam] = useState("");
+      const [editWorkerPin, setEditWorkerPin] = useState("");
       const [confirmRemovePlayerId, setConfirmRemovePlayerId] = useState(null);
 
       useEffect(() => {
@@ -1803,13 +1850,15 @@
         setEditingPlayerId(p.id);
         setEditName(p.name);
         setEditTeam(p.team);
+        setEditWorkerPin(p.pin ? String(p.pin) : "");
       };
 
       const saveWorkerEdit = async (playerId) => {
         const cleanName = editName.trim();
         const cleanTeam = toUpperClean(editTeam.trim());
-        if (!cleanName || !cleanTeam) return;
-        await onEditPlayer(playerId, cleanName, cleanTeam);
+        const cleanPin = editWorkerPin.replace(/\D/g, "").slice(0, 4);
+        if (!cleanName || !cleanTeam || (cleanPin && cleanPin.length !== 4)) return;
+        await onEditPlayer(playerId, cleanName, cleanTeam, cleanPin);
         setEditingPlayerId(null);
         setToast({ title: "Worker Updated", text: `${cleanName} (${cleanTeam}) synced.` });
       };
@@ -2166,11 +2215,23 @@
                                     className="field !py-2 !text-sm uppercase"
                                   />
                                 </div>
+                                <div>
+                                  <label className="mb-1 block text-[11px] font-bold uppercase text-slate-400">4-Digit Password (PIN)</label>
+                                  <input
+                                    type="text"
+                                    inputMode="numeric"
+                                    value={editWorkerPin}
+                                    onChange={(e) => setEditWorkerPin(e.target.value.replace(/\D/g, "").slice(0, 4))}
+                                    maxLength={4}
+                                    placeholder="4 digits"
+                                    className="field !py-2 !text-sm tracking-widest"
+                                  />
+                                </div>
                                 <div className="flex gap-2 pt-1">
                                   <button
                                     type="button"
                                     onClick={() => saveWorkerEdit(p.id)}
-                                    disabled={!editName.trim() || !editTeam.trim()}
+                                    disabled={!editName.trim() || !editTeam.trim() || (editWorkerPin.length > 0 && editWorkerPin.length !== 4)}
                                     className="flex-1 rounded-xl bg-emerald-400 py-2 text-xs font-extrabold uppercase text-slate-950 disabled:opacity-40"
                                   >
                                     Save Changes
@@ -2191,7 +2252,12 @@
                                   <div className="min-w-0">
                                     <div className="truncate font-bold text-slate-100">{p.name}</div>
                                     <div className="truncate text-xs uppercase text-slate-400">{p.team} · Lv {getLevel(p.xp)}</div>
-                                    <div className="text-xs font-extrabold text-amber-400">{p.xp} Total XP</div>
+                                    <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs">
+                                      <span className="font-extrabold text-amber-400">{p.xp} Total XP</span>
+                                      <span className="rounded border border-sky-500/40 bg-sky-950/60 px-1.5 py-0.5 font-mono text-[11px] font-extrabold text-sky-300">
+                                        PIN: {p.pin || "Not set"}
+                                      </span>
+                                    </div>
                                   </div>
                                 </div>
                                 <div className="flex shrink-0 items-center gap-1.5">
@@ -2479,23 +2545,38 @@
       const champs = computeChampions(state, Date.now());
       const activeWorker = state.players.find((p) => p.id === state.workerId);
 
-      const handleWorkerLogin = async (existingId, newWorkerData, updatedAvatar = null) => {
+      const handleWorkerLogin = async (existingId, newWorkerData, updatedAvatar = null, assignedPin = null) => {
         if (existingId) {
           setState((s) => ({
             ...s,
             workerId: existingId,
-            players: updatedAvatar
-              ? s.players.map((p) => (p.id === existingId ? { ...p, customAvatar: updatedAvatar } : p))
-              : s.players
+            players: s.players.map((p) =>
+              p.id === existingId
+                ? {
+                    ...p,
+                    ...(updatedAvatar ? { customAvatar: updatedAvatar } : {}),
+                    ...(assignedPin ? { pin: assignedPin } : {})
+                  }
+                : p
+            )
           }));
           if (updatedAvatar) {
             await apiPostAction({ action: "updateAvatar", playerId: existingId, customAvatar: updatedAvatar });
+          }
+          if (assignedPin) {
+            const target = state.players.find((p) => p.id === existingId);
+            if (target) {
+              await apiPostAction({ action: "editPlayer", playerId: existingId, name: target.name, team: target.team, pin: assignedPin });
+            }
+          }
+          if (updatedAvatar || assignedPin) {
             await syncFromCloud();
           }
         } else if (newWorkerData) {
           const newId = uid();
           const newPlayer = {
             customAvatar: "",
+            pin: "",
             ...newWorkerData,
             id: newId,
             xp: 0,
@@ -2597,14 +2678,14 @@
         await syncFromCloud();
       };
 
-      const handleEditPlayer = async (playerId, newName, newTeam) => {
+      const handleEditPlayer = async (playerId, newName, newTeam, newWorkerPin = "") => {
         setState((s) => ({
           ...s,
           players: s.players.map((p) =>
-            p.id === playerId ? { ...p, name: newName, team: newTeam } : p
+            p.id === playerId ? { ...p, name: newName, team: newTeam, pin: newWorkerPin } : p
           )
         }));
-        await apiPostAction({ action: "editPlayer", playerId, name: newName, team: newTeam });
+        await apiPostAction({ action: "editPlayer", playerId, name: newName, team: newTeam, pin: newWorkerPin });
         await syncFromCloud();
       };
 
