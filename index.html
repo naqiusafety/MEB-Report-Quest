@@ -93,6 +93,7 @@
     // =========================================================================
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZVaskux-I5E-WqihCQOvKTYl9UccIs6Gsp2I82-QuJTwVF539-TJvzUp259YOCi5WzQ/exec"; // <-- PASTE YOUR APPS SCRIPT WEB APP URL INSIDE QUOTES
     const STORAGE_KEY = "sitequest.synced.v1";
+    const OUTBOX_KEY = "sitequest.outbox.v1";
     const DEFAULT_ADMIN_PIN = "2908";
     const COMPANY_LOGO_URL = "data:image/png;base64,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JtXV1Vb6aFZWlpVqGduWpml4vV5rzOn0WwYY4ikASUqruLyo2HKasxuXek5oUFzUBFRJZm+4miojSKri93K0TH1PNYepOaNAktFMI2HqmixJBE2NI2HbTTR8ImOaOoap8XPPIH6XOwYViUA98JOkyIuSl5eLqtqOGfAJxr1/2gOsX7+B1atXs2XLlrjPxg0bKN65kz8+/bR1X9u2bVm8eDGrV6/myy+/ZMyYMXE7qnhut27dWLt2LR988IF12LqI0RMq/TXXXMOCBQvYvXs3+/btY+/evezbt4/Fixdz6623xl0L0KFTJ77++muWLl1G+2jaEURqCa5evZq1a9fy5ptv4nK54gouiCDbm2++mS1btnDLLbdY955x5pmsW7uONWvWNBj/pk2b2L59OwsWLLBS6jp27Mhnny1h9erVbNq0Ke76zZs3s3XrVjZs2MBJJ51ktfHoo4+ybt061q9fb127detW1q1bx8cff8zUqVPxeDxxubdnnnkm69ev5/333wewwp9mzJjBunWR/j722GMNYiHFz5kvvcSGDRsYPXp03ByITeakk07itddeY9u2bZSUlFhzv379ep599lmKioqSpg8mkranTZvG1VdfHQfIV111FRs3bmTlypWsWbOWq666ytpUE22Yc+bMYe3ataxbt5aXX34Fu91unRHer19f/vTM09bh6cmEADX67HPPPY/1G9bzzerVbN261fps2rSJzz//nOee+zPt27fHNE1rbm+99Ta2bNnCQw89HOVpKa5/AI899hhbtmzhpptutL574YUXov1eF7e+q1at4p133uGWW24hLy8vYW51Q9MbML7zQB7e8SmGqSes0BzvpNDop2YzNXskQVOn4ZFCJjZJYW+4ChMdUBJKbZFYvzB5kp2Hc8bQRnFTZ4ZSVmqWmgF8IkxHN0O4kPlV1ilcmNGLaiME9SRNcYeuG7Rp06ZZDpDGKDc3l7Zt86mtrW1QK03XdXRdJxQMHJknRaFL167kRCtTz5gxgzFjxjTY2Ww2G+3btycUc0qceLbT6WTmzJlMmTIFgGXLlrF9+3YURWHAwIGMGDGCESNG0L9/f26//faYZ9rp0qULmhbGFg0HEjtwx44dAZg0aRKXX345f/vb3ywp9chYc8jMzIwzJWS43RQWFgCwa9euBucd2+12/H5/HJh26tiB7Oxs9u7dG/d8ARjhcDju723atKGgoICysjK8Xq81DxkZGYwdO5axY8cyevRoLrzwwhipMZO2bds2SLBv27YthYWRCs2//OWveOut2axe/U1cDUVZlilo1478/Hzcbnec5GcYBldddRUvvvgiHo+H4uJiPvlkAX5/HR07debMM87gl7/8JWPHjuWnP/0p3377bcoDjEzTpG27dkw47zz+/a9/UVZWZhXTzc7Opk2bNpbGcOGFF/L3v//d4mEBCIZhcNbYsVYR1Mg4863rdF3nP/95l4kTJzJx4kRef/31BmvbQNp3OmnXti3V1dXs3r0bSZJwOBw4nU6GDh3K0KFDOemkE5kwYYIlYbszMsjMzKRtm7w4O2IsT+Tm5pKVlUVW1hEeat++Pe3bt6eioiLuULCCggL69OnD5MmTuemmm7nkkospLi5OWdw1IgG26UpHNQPJNJNCjDiMXJFk7ss+hUzZFQ0gbmh/U5Ao071gGgmfJ0VtgnYTfps9ih5qXtQBkRz8DNPEJdlovAh+vHptRlXeQbZ8XmrzEy5w94pKpokB1TAMMtwusrIyaQnSQpFDY1555VW6d+9Ot27drJSzXr160alzZ26//Q5rUQ3DIBQMEQ5rVFVVMWrUKG677bYGu5uwadSv5GGaJo8//jhTpkyhpKSE0047nVNPPZWf/exnTJkyhaFDhnDvvfcC8Itf/IJLL700LvND13WrvFGsfcg0zejBUTqPPvooBQWFhMPhuM1CqPmxL45QW7799tu4sXfv3p2ePXvSpUsXxowZw/79+63rxUE7o0aNiru+R48edOvWjV69erFy5UpLavD7/ZimyY033hg3x0VFRfzP//wPPp+PCRMmcPXV11iqqa4bCedPtH348GEcDjvPPPNMQtuuGKtlPogCzSmnnMLLL7+Mx+Pht1On0rNnTy6//DKuu+56zjn7bMaMOY3S0v3079+fRx55JKVTRKQrnj9xIhluN58sWGgVM6g/t3V1dZxxxhn07NmzQaEF0zQ5//zzgci5vrH2RPHz008XUFdXx+WXX55WOJcY/38/+YTBgwczaNAg+vTpQ9euXTlv4kQOHjzIiSeeyLXXXmu1IeY2lKL6jOC92PbF355++mlrfbt160aPHj244YYb2LVrF0OHDuHtt9+mbdu2KYUY2TBNnKqdnxWNxNR8SJKSELBkACPInZnD6WtvZ+UHJ6OgacY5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";
 
@@ -748,6 +749,52 @@
       );
     }
 
+    function loadOutbox() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(OUTBOX_KEY));
+        return Array.isArray(raw) ? raw : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOutbox(queue) {
+      try {
+        localStorage.setItem(OUTBOX_KEY, JSON.stringify(queue));
+      } catch (e) {}
+    }
+
+    function PhotoLightbox({ src, caption, onClose }) {
+      if (!src) return null;
+      return (
+        <div
+          onClick={onClose}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950/95 p-4 backdrop-blur-sm"
+        >
+          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-2xl">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-200">
+                {caption || "Site Photo Preview"}
+              </span>
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-600 bg-slate-900 px-3 py-1.5 text-xs font-extrabold uppercase text-white hover:border-rose-400"
+              >
+                <Icon name="x" size={14} />
+                Close
+              </button>
+            </div>
+            <img
+              src={src}
+              alt={caption || "Full size site photo"}
+              className="max-h-[80vh] w-full rounded-2xl border-2 border-slate-700 bg-black object-contain"
+            />
+          </div>
+        </div>
+      );
+    }
+
     // =========================================================================
     // 1. PORTAL GATEWAY (Worker Onboarding vs HSE Admin Login)
     // =========================================================================
@@ -1073,7 +1120,7 @@
     // =========================================================================
     // 2. WORKER INTERFACE (3 Tabs: My Hero, Report Quest, Leaderboard)
     // =========================================================================
-    function WorkerInterface({ state, worker, champs, syncing, onSyncNow, onSubmitReport, onToggleWear, onUpdateAvatar, onSwitchRole }) {
+    function WorkerInterface({ state, worker, champs, syncing, pendingOutboxCount = 0, onSyncNow, onSubmitReport, onToggleWear, onUpdateAvatar, onSwitchRole }) {
       const [tab, setTab] = useState("hero");
       const [boardMode, setBoardMode] = useState("month");
       const [toast, setToast] = useState(null);
@@ -1161,10 +1208,13 @@
           note: note.trim()
         });
         setSubmitting(false);
+        const online = typeof navigator === "undefined" ? true : navigator.onLine;
         setToast({
-          title: "Quest Submitted!",
-          text: `+${calcXP(tier, appliedFixed)} XP synced for HSE verification`,
-          burst: true
+          title: online ? "Quest Submitted!" : "Saved Offline Queue",
+          text: online
+            ? `+${calcXP(tier, appliedFixed)} XP submitted for HSE verification`
+            : `+${calcXP(tier, appliedFixed)} XP queued — will auto-sync when online`,
+          burst: online
         });
         setPhoto(null);
         setTier(null);
@@ -1216,6 +1266,22 @@
 
           {/* Main Scroll Area */}
           <main ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-2">
+            {pendingOutboxCount > 0 && (
+              <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-amber-400/50 bg-amber-950/40 px-3 py-2 text-xs text-amber-200">
+                <span>
+                  <strong>{pendingOutboxCount}</strong> offline update{pendingOutboxCount > 1 ? "s" : ""} waiting to sync.
+                </span>
+                {GOOGLE_SCRIPT_URL && (
+                  <button
+                    type="button"
+                    onClick={onSyncNow}
+                    className="rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-extrabold uppercase text-slate-950"
+                  >
+                    Sync Now
+                  </button>
+                )}
+              </div>
+            )}
             {tab === "hero" && (
               <>
                 <section className="rounded-2xl border-2 bg-slate-900 p-4" style={{ borderColor: heroInfo.color }}>
@@ -1783,6 +1849,7 @@
     function AdminInterface({
       state,
       syncing,
+      pendingOutboxCount = 0,
       onSyncNow,
       onApprove,
       onReject,
@@ -1807,6 +1874,8 @@
       const [editTeam, setEditTeam] = useState("");
       const [editWorkerPin, setEditWorkerPin] = useState("");
       const [confirmRemovePlayerId, setConfirmRemovePlayerId] = useState(null);
+      const [historyStatus, setHistoryStatus] = useState("ALL");
+      const [lightboxPhoto, setLightboxPhoto] = useState(null);
 
       useEffect(() => {
         if (!toast) return;
@@ -1824,7 +1893,7 @@
 
       const pendingReports = state.reports
         .filter((r) => r.status === "pending" && (zoneFilter === "ALL" || r.zone === zoneFilter))
-        .sort((a, b) => CATEGORIES[b.tier].xp - CATEGORIES[a.tier].xp || a.createdAt - b.createdAt);
+        .sort((a, b) => (CATEGORIES[b.tier]?.xp || 0) - (CATEGORIES[a.tier]?.xp || 0) || a.createdAt - b.createdAt);
 
       const verifiedCount = state.reports.filter((r) => r.status === "verified").length;
       const pendingCount = state.reports.filter((r) => r.status === "pending").length;
@@ -1879,7 +1948,8 @@
           "Has Correction Photo",
           "Status",
           "Awarded XP",
-          "Observation Note"
+          "Observation Note",
+          "Rejection Reason"
         ];
         const rows = state.reports.map((r) => {
           const p = state.players.find((pl) => pl.id === r.playerId);
@@ -1888,24 +1958,27 @@
             new Date(r.createdAt).toLocaleString(),
             `"${(p?.name || "Unknown").replace(/"/g, '""')}"`,
             `"${(p?.team || "").replace(/"/g, '""')}"`,
-            `"${r.zone}"`,
-            CATEGORIES[r.claimedTier]?.label || r.claimedTier,
-            CATEGORIES[r.tier]?.label || r.tier,
+            `"${(r.zone || "").replace(/"/g, '""')}"`,
+            `"${(CATEGORIES[r.claimedTier]?.label || r.claimedTier || "").replace(/"/g, '""')}"`,
+            `"${(CATEGORIES[r.tier]?.label || r.tier || "").replace(/"/g, '""')}"`,
             r.fixed ? "Yes" : "No",
             r.fixPhoto ? "Yes" : "No",
-            r.status.toUpperCase(),
+            (r.status || "").toUpperCase(),
             r.awarded || 0,
-            `"${(r.note || "").replace(/"/g, '""')}"`
+            `"${(r.note || "").replace(/"/g, '""')}"`,
+            `"${(r.rejectReason || "").replace(/"/g, '""')}"`
           ].join(",");
         });
-        const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
-        const encodedUri = encodeURI(csvContent);
+        const csvText = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+        const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
-        link.setAttribute("href", encodedUri);
-        link.setAttribute("download", `Report_Quest_HSE_Log_${new Date().toISOString().slice(0, 10)}.csv`);
+        link.href = url;
+        link.download = `Report_Quest_HSE_Log_${new Date().toISOString().slice(0, 10)}.csv`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         setToast({ title: "CSV Exported", text: "HSE safety log downloaded to your device." });
       };
 
@@ -2002,9 +2075,13 @@
                             await onApprove(id, tier, fixed);
                             setToast({ title: "Report Verified", text: `+${calcXP(tier, fixed)} XP synced to ${player?.name}` });
                           }}
-                          onReject={async (id) => {
-                            await onReject(id);
-                            setToast({ title: "Report Rejected", text: "Marked as rejected.", bad: true });
+                          onReject={async (id, reason) => {
+                            await onReject(id, reason);
+                            setToast({ title: "Report Rejected", text: reason ? `Rejected: ${reason}` : "Marked as rejected.", bad: true });
+                          }}
+                          onPreviewPhoto={(photoObj, cap) => {
+                            const imgSrc = typeof photoObj === "string" ? photoObj : photoObj?.data;
+                            if (imgSrc) setLightboxPhoto({ src: imgSrc, caption: cap });
                           }}
                         />
                       );
@@ -2098,19 +2175,44 @@
                   </div>
                 )}
 
-                <SectionTitle>Verification History</SectionTitle>
-                {state.reports.filter((r) => r.status !== "pending").length === 0 ? (
+                <SectionTitle
+                  right={
+                    <div className="flex gap-1 rounded-xl border border-slate-700 bg-slate-900 p-0.5">
+                      {[
+                        ["ALL", "All"],
+                        ["verified", "Verified"],
+                        ["rejected", "Rejected"]
+                      ].map(([st, lbl]) => (
+                        <button
+                          key={st}
+                          type="button"
+                          onClick={() => setHistoryStatus(st)}
+                          className={`rounded-lg px-2 py-1 text-[10px] font-extrabold uppercase ${
+                            historyStatus === st ? "bg-sky-400 text-slate-950" : "text-slate-300"
+                          }`}
+                        >
+                          {lbl}
+                        </button>
+                      ))}
+                    </div>
+                  }
+                >
+                  Verification History
+                </SectionTitle>
+                {state.reports.filter((r) => r.status !== "pending" && (historyStatus === "ALL" || r.status === historyStatus)).length === 0 ? (
                   <p className="rounded-2xl border-2 border-slate-700 bg-slate-900 p-4 text-xs text-slate-400">
-                    No verified or rejected reports recorded yet.
+                    No matching verified or rejected reports recorded yet.
                   </p>
                 ) : (
                   <ul className="space-y-2.5">
                     {state.reports
-                      .filter((r) => r.status !== "pending")
+                      .filter((r) => r.status !== "pending" && (historyStatus === "ALL" || r.status === historyStatus))
                       .sort((a, b) => b.createdAt - a.createdAt)
                       .map((r) => {
                         const p = state.players.find((pl) => pl.id === r.playerId);
                         const safeSlug = `${(p?.name || "worker").replace(/[^a-z0-9]+/gi, "_")}_${(r.zone || "zone").replace(/[^a-z0-9]+/gi, "_")}_${r.id}`;
+                        const obsSrc = typeof r.photo === "string" ? r.photo : r.photo?.data;
+                        const fixSrc = typeof r.fixPhoto === "string" ? r.fixPhoto : r.fixPhoto?.data;
                         return (
                           <li key={r.id} className="rounded-xl border border-slate-700 bg-slate-900 p-3">
                             <div className="flex items-start justify-between gap-3">
@@ -2120,6 +2222,11 @@
                                   <span className="truncate text-xs font-bold uppercase text-slate-200">{p?.name} ({p?.team})</span>
                                 </div>
                                 <div className="mt-1 text-xs font-medium text-slate-200">{r.note}</div>
+                                {r.status === "rejected" && r.rejectReason && (
+                                  <div className="mt-1 rounded-lg border border-rose-500/30 bg-rose-950/30 px-2 py-1 text-[11px] font-semibold text-rose-200">
+                                    Reason: {r.rejectReason}
+                                  </div>
+                                )}
                                 <div className="mt-0.5 text-[11px] text-slate-400">
                                   {r.zone} · {timeAgo(r.createdAt)} {r.fixed && r.fixPhoto ? "· Correction Photo Verified" : ""}
                                 </div>
@@ -2145,7 +2252,13 @@
                                         Save Photo
                                       </button>
                                     </div>
-                                    <ReportPhoto photo={r.photo} alt="Verified observation photo" className="h-36 w-full rounded-lg" />
+                                    <button
+                                      type="button"
+                                      onClick={() => obsSrc && setLightboxPhoto({ src: obsSrc, caption: `${p?.name || "Worker"} · ${r.zone} · Observation` })}
+                                      className="block w-full overflow-hidden rounded-lg text-left"
+                                    >
+                                      <ReportPhoto photo={r.photo} alt="Verified observation photo" className="h-36 w-full rounded-lg" />
+                                    </button>
                                   </div>
                                 )}
                                 {r.fixPhoto && (
@@ -2161,7 +2274,13 @@
                                         Save Fix
                                       </button>
                                     </div>
-                                    <ReportPhoto photo={r.fixPhoto} alt="Verified correction photo" className="h-36 w-full rounded-lg" />
+                                    <button
+                                      type="button"
+                                      onClick={() => fixSrc && setLightboxPhoto({ src: fixSrc, caption: `${p?.name || "Worker"} · ${r.zone} · Correction` })}
+                                      className="block w-full overflow-hidden rounded-lg text-left"
+                                    >
+                                      <ReportPhoto photo={r.fixPhoto} alt="Verified correction photo" className="h-36 w-full rounded-lg" />
+                                    </button>
                                   </div>
                                 )}
                               </div>
@@ -2398,16 +2517,23 @@
               </div>
             </div>
           )}
+
+          <PhotoLightbox
+            src={lightboxPhoto?.src}
+            caption={lightboxPhoto?.caption}
+            onClose={() => setLightboxPhoto(null)}
+          />
         </div>
       );
     }
 
-    function AdminQueueCard({ report, player, onApprove, onReject }) {
+    function AdminQueueCard({ report, player, onApprove, onReject, onPreviewPhoto }) {
       const [tier, setTier] = useState(report.tier);
       const canFixForTier = isFixAllowed(tier);
       const hasValidCorrectionPhoto = !!(report.fixed && report.fixPhoto);
       const [fixed, setFixed] = useState(canFixForTier && hasValidCorrectionPhoto);
       const [confirmReject, setConfirmReject] = useState(false);
+      const [rejectReason, setRejectReason] = useState("");
 
       const handleTierChange = (nextTier) => {
         setTier(nextTier);
@@ -2418,9 +2544,18 @@
         }
       };
 
+      const obsSrc = typeof report.photo === "string" ? report.photo : report.photo?.data;
+      const fixSrc = typeof report.fixPhoto === "string" ? report.fixPhoto : report.fixPhoto?.data;
+
       return (
         <li className="overflow-hidden rounded-2xl border-2 border-slate-700 bg-slate-900">
-          <ReportPhoto photo={report.photo} alt="Observation photo" className="h-44 w-full" />
+          <button
+            type="button"
+            onClick={() => obsSrc && onPreviewPhoto?.(report.photo, `${player?.name || "Worker"} · ${report.zone} · Observation`)}
+            className="block w-full text-left"
+          >
+            <ReportPhoto photo={report.photo} alt="Observation photo" className="h-44 w-full" />
+          </button>
           <div className="p-3">
             <div className="flex items-center gap-2">
               <HeroAvatar cls={player?.cls || "captain"} customAvatar={player?.customAvatar} size={38} />
@@ -2444,7 +2579,13 @@
                 <div className="mb-1.5 text-[11px] font-bold uppercase text-emerald-300">
                   Worker Correction Photo
                 </div>
-                <ReportPhoto photo={report.fixPhoto} alt="Correction photo" className="h-36 w-full rounded-lg border border-emerald-400/50" />
+                <button
+                  type="button"
+                  onClick={() => fixSrc && onPreviewPhoto?.(report.fixPhoto, `${player?.name || "Worker"} · ${report.zone} · Correction`)}
+                  className="block w-full text-left"
+                >
+                  <ReportPhoto photo={report.fixPhoto} alt="Correction photo" className="h-36 w-full rounded-lg border border-emerald-400/50" />
+                </button>
               </div>
             )}
 
@@ -2489,12 +2630,48 @@
                 Approve & Award {calcXP(tier, canFixForTier && fixed && hasValidCorrectionPhoto)} XP
               </button>
               <button
-                onClick={() => (confirmReject ? onReject(report.id) : setConfirmReject(true))}
+                type="button"
+                onClick={() => {
+                  if (confirmReject) {
+                    onReject(report.id, rejectReason.trim());
+                    setConfirmReject(false);
+                    setRejectReason("");
+                  } else {
+                    setConfirmReject(true);
+                  }
+                }}
                 className="shrink-0 rounded-xl border-2 border-rose-500 px-3 text-xs font-extrabold uppercase text-rose-300 hover:bg-rose-950"
               >
-                {confirmReject ? "Confirm?" : "Reject"}
+                {confirmReject ? "Confirm Reject" : "Reject"}
               </button>
             </div>
+            {confirmReject && (
+              <div className="mt-2.5 rounded-xl border border-rose-500/40 bg-rose-950/30 p-2.5">
+                <label className="mb-1 block text-[11px] font-bold uppercase text-rose-300">
+                  Rejection Reason (Optional)
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={rejectReason}
+                    onChange={(e) => setRejectReason(e.target.value)}
+                    maxLength={140}
+                    placeholder="e.g. Photo blurry, duplicate report, or off-site..."
+                    className="field !py-2 !text-xs"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConfirmReject(false);
+                      setRejectReason("");
+                    }}
+                    className="rounded-xl border border-slate-600 px-2.5 text-xs font-bold text-slate-300"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </li>
       );
@@ -2505,6 +2682,7 @@
     // =========================================================================
     function App() {
       const [state, setState] = useState(loadInitialState);
+      const [outbox, setOutbox] = useState(loadOutbox);
       const [syncing, setSyncing] = useState(false);
       const [role, setRole] = useState(() => {
         if (window.location.search.includes("admin=1")) return "portal";
@@ -2512,17 +2690,53 @@
         return saved.workerId ? "worker" : "portal";
       });
 
-      // Save local cache
+      // Save local cache & outbox
       useEffect(() => {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
       }, [state]);
 
+      useEffect(() => {
+        saveOutbox(outbox);
+      }, [outbox]);
+
+      const dispatchOrQueue = async (payload) => {
+        if (!GOOGLE_SCRIPT_URL) return false;
+        try {
+          const res = await apiPostAction(payload);
+          if (res) return true;
+        } catch (e) {}
+        setOutbox((q) => [...q, { id: uid(), payload, createdAt: Date.now() }]);
+        return false;
+      };
+
+      const flushOutbox = async () => {
+        if (!GOOGLE_SCRIPT_URL) return;
+        const currentQueue = loadOutbox();
+        if (currentQueue.length === 0) return;
+        const remaining = [];
+        for (let i = 0; i < currentQueue.length; i++) {
+          const item = currentQueue[i];
+          try {
+            const res = await apiPostAction(item.payload);
+            if (!res) {
+              remaining.push(...currentQueue.slice(i));
+              break;
+            }
+          } catch (e) {
+            remaining.push(...currentQueue.slice(i));
+            break;
+          }
+        }
+        setOutbox(remaining);
+      };
+
       const syncFromCloud = async () => {
         if (!GOOGLE_SCRIPT_URL) return;
         setSyncing(true);
         try {
+          await flushOutbox();
           const remote = await apiFetchState();
           if (remote) {
             setState((prev) => ({
@@ -2536,6 +2750,14 @@
         } catch (e) {}
         setSyncing(false);
       };
+
+      useEffect(() => {
+        const onOnline = () => {
+          syncFromCloud();
+        };
+        window.addEventListener("online", onOnline);
+        return () => window.removeEventListener("online", onOnline);
+      }, []);
 
       // Initial sync + periodic background sync every 25s
       useEffect(() => {
@@ -2564,12 +2786,12 @@
             )
           }));
           if (updatedAvatar) {
-            await apiPostAction({ action: "updateAvatar", playerId: existingId, customAvatar: updatedAvatar });
+            await dispatchOrQueue({ action: "updateAvatar", playerId: existingId, customAvatar: updatedAvatar });
           }
           if (assignedPin) {
             const target = state.players.find((p) => p.id === existingId);
             if (target) {
-              await apiPostAction({ action: "editPlayer", playerId: existingId, name: target.name, team: target.team, pin: assignedPin });
+              await dispatchOrQueue({ action: "editPlayer", playerId: existingId, name: target.name, team: target.team, pin: assignedPin });
             }
           }
           if (updatedAvatar || assignedPin) {
@@ -2591,7 +2813,7 @@
             workerId: newId,
             players: [...s.players, newPlayer]
           }));
-          await apiPostAction({ action: "registerPlayer", player: newPlayer });
+          await dispatchOrQueue({ action: "registerPlayer", player: newPlayer });
           await syncFromCloud();
         }
         setRole("worker");
@@ -2615,7 +2837,7 @@
           awarded: 0
         };
         setState((s) => ({ ...s, reports: [newRep, ...s.reports] }));
-        await apiPostAction({ action: "submitReport", report: newRep });
+        await dispatchOrQueue({ action: "submitReport", report: newRep });
         await syncFromCloud();
       };
 
@@ -2647,7 +2869,7 @@
           )
         }));
 
-        await apiPostAction({
+        await dispatchOrQueue({
           action: "approveReport",
           reportId,
           tier: confirmedTier,
@@ -2658,12 +2880,14 @@
         await syncFromCloud();
       };
 
-      const handleRejectReport = async (reportId) => {
+      const handleRejectReport = async (reportId, rejectReason = "") => {
         setState((s) => ({
           ...s,
-          reports: s.reports.map((r) => (r.id === reportId ? { ...r, status: "rejected", awarded: 0 } : r))
+          reports: s.reports.map((r) =>
+            r.id === reportId ? { ...r, status: "rejected", awarded: 0, rejectReason } : r
+          )
         }));
-        await apiPostAction({ action: "rejectReport", reportId });
+        await dispatchOrQueue({ action: "rejectReport", reportId, rejectReason });
         await syncFromCloud();
       };
 
@@ -2677,7 +2901,7 @@
               : p
           )
         }));
-        await apiPostAction({ action: "awardBonus", playerId, bonusXP, mKey });
+        await dispatchOrQueue({ action: "awardBonus", playerId, bonusXP, mKey });
         await syncFromCloud();
       };
 
@@ -2688,7 +2912,7 @@
             p.id === playerId ? { ...p, name: newName, team: newTeam, pin: newWorkerPin } : p
           )
         }));
-        await apiPostAction({ action: "editPlayer", playerId, name: newName, team: newTeam, pin: newWorkerPin });
+        await dispatchOrQueue({ action: "editPlayer", playerId, name: newName, team: newTeam, pin: newWorkerPin });
         await syncFromCloud();
       };
 
@@ -2699,7 +2923,7 @@
           players: s.players.filter((p) => p.id !== playerId),
           reports: s.reports.filter((r) => r.playerId !== playerId)
         }));
-        await apiPostAction({ action: "removePlayer", playerId });
+        await dispatchOrQueue({ action: "removePlayer", playerId });
         await syncFromCloud();
       };
 
@@ -2708,7 +2932,7 @@
           ...s,
           zones: [...(s.zones || []), zoneName]
         }));
-        await apiPostAction({ action: "addZone", zone: zoneName });
+        await dispatchOrQueue({ action: "addZone", zone: zoneName });
         await syncFromCloud();
       };
 
@@ -2717,13 +2941,13 @@
           ...s,
           zones: (s.zones || []).filter((z) => z !== zoneName)
         }));
-        await apiPostAction({ action: "removeZone", zone: zoneName });
+        await dispatchOrQueue({ action: "removeZone", zone: zoneName });
         await syncFromCloud();
       };
 
       const handleChangePin = async (pin) => {
         setState((s) => ({ ...s, adminPin: pin }));
-        await apiPostAction({ action: "changePin", pin });
+        await dispatchOrQueue({ action: "changePin", pin });
         await syncFromCloud();
       };
 
@@ -2734,7 +2958,7 @@
           ...s,
           players: s.players.map((p) => (p.id === activeWorker.id ? { ...p, wear: nextWear } : p))
         }));
-        await apiPostAction({ action: "updateWear", playerId: activeWorker.id, wear: nextWear });
+        await dispatchOrQueue({ action: "updateWear", playerId: activeWorker.id, wear: nextWear });
       };
 
       const handleUpdateAvatar = async (customAvatar) => {
@@ -2743,7 +2967,7 @@
           ...s,
           players: s.players.map((p) => (p.id === activeWorker.id ? { ...p, customAvatar } : p))
         }));
-        await apiPostAction({ action: "updateAvatar", playerId: activeWorker.id, customAvatar });
+        await dispatchOrQueue({ action: "updateAvatar", playerId: activeWorker.id, customAvatar });
         await syncFromCloud();
       };
 
@@ -2756,7 +2980,7 @@
           players: [],
           reports: []
         });
-        await apiPostAction({ action: "clearAll", pin: currentPin });
+        await dispatchOrQueue({ action: "clearAll", pin: currentPin });
         await syncFromCloud();
       };
 
@@ -2765,6 +2989,7 @@
           <AdminInterface
             state={state}
             syncing={syncing}
+            pendingOutboxCount={outbox.length}
             onSyncNow={syncFromCloud}
             onApprove={handleApproveReport}
             onReject={handleRejectReport}
@@ -2799,6 +3024,7 @@
             worker={activeWorker}
             champs={champs}
             syncing={syncing}
+            pendingOutboxCount={outbox.length}
             onSyncNow={syncFromCloud}
             onSubmitReport={handleSubmitReport}
             onToggleWear={handleToggleWear}
