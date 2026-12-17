@@ -452,18 +452,21 @@
       </div>
     );
 
-    const TierBadge = ({ tier }) => (
-      <span className="rounded-md px-1.5 py-0.5 text-[11px] font-extrabold uppercase text-slate-950" style={{ background: CATEGORIES[tier].color }}>
-        {CATEGORIES[tier].short}
-      </span>
-    );
+    const TierBadge = ({ tier }) => {
+      const cat = CATEGORIES[tier] || { color: "#94a3b8", short: tier || "Observation" };
+      return (
+        <span className="rounded-md px-1.5 py-0.5 text-[11px] font-extrabold uppercase text-slate-950" style={{ background: cat.color }}>
+          {cat.short}
+        </span>
+      );
+    };
 
     function StatusPill({ status }) {
-      const cfg = {
+      const cfg = ({
         pending: ["border-amber-400 text-amber-300", "clock", "Pending HSE Review"],
         verified: ["border-emerald-400 text-emerald-300", "check", "Verified"],
         rejected: ["border-rose-500 text-rose-300", "x", "Rejected"]
-      }[status];
+      })[status] || ["border-slate-500 text-slate-300", "clock", status || "Unknown"];
       return (
         <span className={`inline-flex items-center gap-1 rounded-full border-2 px-2 py-0.5 text-[11px] font-bold ${cfg[0]}`}>
           <Icon name={cfg[1]} size={12} />
